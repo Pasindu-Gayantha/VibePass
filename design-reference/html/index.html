@@ -3,10 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VibePass - Welcome</title>
+    <title>Home - VibePass</title>
+    <link rel="stylesheet" href="../../css/global.css">
 </head>
-<body>
-    <h1>Welcome to VibePass</h1>
-    <p>Event Ticket Booking Prototype</p>
+<body class="">
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">VibePass</a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="events.html" class="nav-link">Events</a>
+            <a href="offers.html" class="nav-link">Offers</a>
+            <a href="host-event.html" class="nav-link">Host an Event</a>
+        </nav>
+        <div class="nav-actions">
+            <a href="admin-login.html" class="admin-button">Admin Area</a>
+            <a href="login.html" class="login-button">Log In</a>
+            <a href="signup.html" class="signup-button">Sign Up</a>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section">
+            <p class="eyebrow">DISCOVER YOUR NEXT EXPERIENCE</p>
+            <h1>Find Events. Create Memories.</h1>
+            <p>Explore concerts, festivals and experiences around you.</p>
+            <a href="events.html" class="primary-button">Explore Events</a>
+        </section>
+        <section class="featured-events">
+            <h2>Featured Events</h2>
+            <div class="event-grid">
+                <article class="event-card">
+                    <img src="https://placeholder.co/400x420" alt="Featured event placeholder">
+                    <div class="event-card-content">
+                        <p class="event-category">Music</p>
+                        <h3>Featured Event One</h3>
+                        <p class="event-date-and-venue">Information</p>
+                        <p class="event-price">From LKR 2,500</p>
+                        <a href="event-details.html" class="secondary-button">View Details</a>
+                    </div>
+                </article>
+                <article class="event-card">
+                    <img src="https://placeholder.co/400x420" alt="Featured event placeholder">
+                    <div class="event-card-content">
+                        <p class="event-category">Music</p>
+                        <h3>Featured Event Two</h3>
+                        <p class="event-date-and-venue">Information</p>
+                        <p class="event-price">From LKR 1,500</p>
+                        <a href="event-details.html" class="secondary-button">View Details</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; VibePass</p>
+        <nav aria-label="Footer navigation">
+            <a href="events.html">Events</a>
+            <a href="offers.html">Offers</a>
+            <a href="host-event.html">Host an Event</a>
+        </nav>
+        <p>Event experiences made simple.</p>
+    </footer>
 </body>
 </html>
