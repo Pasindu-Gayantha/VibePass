@@ -16,21 +16,31 @@ export function AuthProvider({ children }) {
   const [authLoading, setAuthLoading] = useState(true);
   const [profileLoading, setProfileLoading] = useState(false);
 
+  // Check the current logged-in user
   useEffect(() => {
     let active = true;
 
     async function initializeAuth() {
-      const { data, error } = await supabase.auth.getUser();
+      try {
+        const { data, error } = await supabase.auth.getUser();
 
-      if (!active) return;
+        if (!active) return;
 
-      if (error) {
-        setUser(null);
-      } else {
-        setUser(data.user);
+        if (error) {
+          setUser(null);
+        } else {
+          setUser(data.user ?? null);
+        }
+      } catch (error) {
+        if (active) {
+          console.error('Authentication initialization failed:', error);
+          setUser(null);
+        }
+      } finally {
+        if (active) {
+          setAuthLoading(false);
+        }
       }
-
-      setAuthLoading(false);
     }
 
     initializeAuth();
@@ -50,6 +60,7 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  // Load profile details from Supabase
   useEffect(() => {
     let active = true;
 
@@ -63,22 +74,31 @@ export function AuthProvider({ children }) {
       setProfile(null);
       setProfileLoading(true);
 
-      const { data, error } = await supabase
-        .from('user_profiles')
-        .select('id, email, full_name, role')
-        .eq('id', user.id)
-        .single();
+      try {
+        const { data, error } = await supabase
+          .from('user_profiles')
+          .select('id, email, full_name, phone, role')
+          .eq('id', user.id)
+          .single();
 
-      if (!active) return;
+        if (!active) return;
 
-      if (error) {
-        console.error('Profile loading failed:', error.message);
-        setProfile(null);
-      } else {
-        setProfile(data);
+        if (error) {
+          console.error('Profile loading failed:', error.message);
+          setProfile(null);
+        } else {
+          setProfile(data);
+        }
+      } catch (error) {
+        if (active) {
+          console.error('Profile loading failed:', error);
+          setProfile(null);
+        }
+      } finally {
+        if (active) {
+          setProfileLoading(false);
+        }
       }
-
-      setProfileLoading(false);
     }
 
     loadProfile();
@@ -88,25 +108,39 @@ export function AuthProvider({ children }) {
     };
   }, [user?.id]);
 
+  // Login
   async function signIn(email, password) {
     return supabase.auth.signInWithPassword({
-      email,
+      email: email.trim().toLowerCase(),
       password,
     });
   }
 
-  async function signUp(fullName, email, password) {
+  // Register attendee or organizer
+  async function signUp(
+    fullName,
+    email,
+    password,
+    accountType = 'attendee',
+    phone = ''
+  ) {
+    const selectedType =
+      accountType === 'organizer' ? 'organizer' : 'attendee';
+
     return supabase.auth.signUp({
-      email,
+      email: email.trim().toLowerCase(),
       password,
       options: {
         data: {
-          full_name: fullName,
+          full_name: fullName.trim(),
+          account_type: selectedType,
+          phone,
         },
       },
     });
   }
 
+  // Logout
   async function signOut() {
     return supabase.auth.signOut();
   }

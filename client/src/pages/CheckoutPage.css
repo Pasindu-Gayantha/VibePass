@@ -1,0 +1,137 @@
+
+.checkout-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.checkout-heading {
+  margin-bottom: 32px;
+}
+
+.checkout-label {
+  color: #7542ad;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.checkout-heading h1 {
+  margin: 12px 0;
+  color: #251b35;
+}
+
+.checkout-heading p {
+  color: #756a81;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.checkout-card {
+  background: #ffffff;
+  border: 1px solid #e9e1f0;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(30, 20, 45, 0.05);
+}
+
+.checkout-card h2 {
+  margin: 0 0 24px;
+  color: #251b35;
+}
+
+.checkout-detail,
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee7f2;
+}
+
+.checkout-detail span {
+  color: #756a81;
+}
+
+.checkout-detail strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.checkout-help {
+  color: #756a81;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+.checkout-payment-heading {
+  margin-top: 35px !important;
+}
+
+.checkout-payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkout-payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e9e1f0;
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+}
+
+.checkout-payment-option input {
+  accent-color: #7542ad;
+}
+
+.checkout-total {
+  color: #7542ad;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.checkout-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  margin-top: 22px;
+  font: inherit;
+}
+
+.checkout-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.checkout-back {
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+  color: #7542ad;
+  text-decoration: none;
+}
+
+@media (max-width: 800px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-page {
+    padding: 30px 16px 55px;
+  }
+
+  .checkout-card {
+    padding: 22px;
+  }
+}

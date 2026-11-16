@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import './AuthPages.css';
 
 function LoginPage() {
   const { signIn } = useAuth();
@@ -13,10 +14,15 @@ function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const from = location.state?.from?.pathname || '/profile';
+  const from = location.state?.from;
+  const destination = from
+    ? `${from.pathname || '/profile'}${from.search || ''}`
+    : '/profile';
 
   async function handleLogin(e) {
     e.preventDefault();
+    if (loading) return;
+
     setError('');
     setLoading(true);
 
@@ -31,7 +37,7 @@ function LoginPage() {
         return;
       }
 
-      navigate(from, { replace: true });
+      navigate(destination, { replace: true });
     } catch {
       setError('Login failed. Please try again.');
     } finally {
@@ -40,47 +46,63 @@ function LoginPage() {
   }
 
   return (
-    <section>
-      <h1>Login to VibePass</h1>
-      <p>Sign in to your account.</p>
-
-      <form onSubmit={handleLogin}>
-        <div>
-          <label htmlFor="login-email">Email</label>
-          <input
-            id="login-email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
-            autoComplete="email"
-            required
-          />
+    <section className="auth-page">
+      <div className="auth-card">
+        <div className="auth-heading">
+          <span className="auth-tag">WELCOME BACK</span>
+          <h1>Log In to VibePass</h1>
+          <p>Sign in to continue your event journey.</p>
         </div>
 
-        <div>
-          <label htmlFor="login-password">Password</label>
-          <input
-            id="login-password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            autoComplete="current-password"
-            required
-          />
-        </div>
+        <form className="auth-form" onSubmit={handleLogin}>
+          <div className="auth-field">
+            <label htmlFor="login-email">Email Address</label>
+            <input
+              id="login-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email"
+              autoComplete="email"
+              required
+              disabled={loading}
+            />
+          </div>
 
-        {error && <p role="alert">{error}</p>}
+          <div className="auth-field">
+            <label htmlFor="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              required
+              disabled={loading}
+            />
+          </div>
 
-        <button type="submit" disabled={loading}>
-          {loading ? 'Signing in...' : 'Login'}
-        </button>
-      </form>
+          {error && (
+            <p className="auth-alert auth-error" role="alert">
+              {error}
+            </p>
+          )}
 
-      <p>
-        Don't have an account? <Link to="/register">Register</Link>
-      </p>
+          <button
+            className="auth-submit"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? 'Signing In...' : 'Log In'}
+          </button>
+        </form>
+
+        <p className="auth-switch">
+          Don't have an account?{' '}
+          <Link to="/register">Create an Account</Link>
+        </p>
+      </div>
     </section>
   );
 }

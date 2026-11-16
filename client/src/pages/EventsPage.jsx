@@ -36,48 +36,77 @@ function EventsPage() {
     };
   }, []);
 
-  if (loading) return <p>Loading events...</p>;
-
-  if (error) return <p role="alert">Error: {error}</p>;
-
   return (
-    <section>
-      <h1>VibePass Events</h1>
-      <p>Discover upcoming music experiences.</p>
+    <section className="featured-events">
+      <h1>All Events</h1>
 
-      <p>Total Events: {events.length}</p>
+      <p>
+        Discover and book tickets for upcoming concerts,
+        festivals and experiences.
+      </p>
 
-      {events.length === 0 && <p>No events available.</p>}
+      {loading && <p>Loading events...</p>}
 
-      {events.map((event) => (
-        <article key={event.id}>
-          <h2>{event.title}</h2>
+      {error && <p role="alert">{error}</p>}
 
-          {event.banner_url && (
-            <img
-              src={event.banner_url}
-              alt={event.title}
-              width="250"
-              loading="lazy"
-            />
+      {!loading && !error && (
+        <>
+          <p>Total Events: {events.length}</p>
+
+          {events.length === 0 && (
+            <p>No events available right now.</p>
           )}
 
-          <p>Category: {event.categories?.name || 'N/A'}</p>
-          <p>Venue: {event.venue}</p>
-          <p>
-            Date: {new Date(event.event_date).toLocaleString(
-              'en-LK',
-              { timeZone: 'Asia/Colombo' }
-            )}
-          </p>
+          <div className="event-grid">
+            {events.map((event) => {
+              const prices = (event.ticket_tiers || [])
+                .map((tier) => Number(tier.price))
+                .filter(Number.isFinite);
 
-          <p>Ticket Options: {event.ticket_tiers?.length ?? 0}</p>
+              const startingPrice = prices.length
+                ? Math.min(...prices)
+                : null;
 
-          <Link to={`/events/${event.id}`}>
-            View Details
-          </Link>
-        </article>
-      ))}
+              return (
+                <article className="event-card" key={event.id}>
+                  {event.banner_url && (
+                    <img
+                      src={event.banner_url}
+                      alt={event.title}
+                      loading="lazy"
+                    />
+                  )}
+
+                  <div className="event-card-content">
+                    <p className="event-category">
+                      {event.categories?.name || 'Music'}
+                    </p>
+
+                    <h3>{event.title}</h3>
+
+                    <p className="event-date-and-venue">
+                      {event.venue || 'Venue TBA'}
+                    </p>
+
+                    <p className="event-price">
+                      {startingPrice !== null
+                        ? `From LKR ${startingPrice.toLocaleString('en-LK')}`
+                        : 'Price TBA'}
+                    </p>
+
+                    <Link
+                      to={`/events/${event.id}`}
+                      className="secondary-button"
+                    >
+                      View Details
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </>
+      )}
     </section>
   );
 }

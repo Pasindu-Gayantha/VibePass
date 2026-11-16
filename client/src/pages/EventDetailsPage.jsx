@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getEventById } from '../services/eventService';
+import './EventDetailsPage.css';
 
 function EventDetailsPage() {
   const { eventId } = useParams();
@@ -16,6 +17,7 @@ function EventDetailsPage() {
     async function loadEvent() {
       setLoading(true);
       setError('');
+      setEvent(null);
 
       try {
         const data = await getEventById(eventId);
@@ -26,7 +28,6 @@ function EventDetailsPage() {
       } catch (err) {
         if (active) {
           setError(err.message || 'Failed to load event.');
-          setEvent(null);
         }
       } finally {
         if (active) {
@@ -43,15 +44,23 @@ function EventDetailsPage() {
   }, [eventId]);
 
   if (loading) {
-    return <p>Loading event details...</p>;
+    return (
+      <main className="event-details-page">
+        <p>Loading event details...</p>
+      </main>
+    );
   }
 
   if (error || !event) {
     return (
-      <section>
+      <section className="event-details-page">
         <h1>Event Not Found</h1>
-        <p>{error || 'This event is not available.'}</p>
-        <Link to="/events">Back to Events</Link>
+        <p role="alert">
+          {error || 'This event is not available.'}
+        </p>
+        <Link to="/events" className="secondary-button">
+          Back to Events
+        </Link>
       </section>
     );
   }
@@ -59,73 +68,128 @@ function EventDetailsPage() {
   const ticketTiers = [...(event.ticket_tiers || [])]
     .sort((a, b) => Number(a.price) - Number(b.price));
 
+  const formattedDate = event.event_date
+    ? new Date(event.event_date).toLocaleString('en-LK', {
+        timeZone: 'Asia/Colombo',
+        dateStyle: 'long',
+        timeStyle: 'short',
+      })
+    : 'Date TBA';
+
   return (
-    <section>
-      <h1>{event.title}</h1>
+    <section className="event-details-page">
+      <Link to="/events" className="event-back-link">
+        ← Back to All Events
+      </Link>
 
-      {event.banner_url && (
-        <img
-          src={event.banner_url}
-          alt={event.title}
-          width="350"
-          loading="lazy"
-        />
-      )}
+      <div className="event-details-heading">
+        <span className="event-details-category">
+          {event.categories?.name || 'Live Event'}
+        </span>
 
-      <p>
-        <strong>Category:</strong>{' '}
-        {event.categories?.name || 'Not available'}
-      </p>
+        <h1>{event.title}</h1>
+        <p>Discover everything you need to know about this event.</p>
+      </div>
 
-      <p>
-        <strong>Venue:</strong> {event.venue || 'TBA'}
-      </p>
+      <div className="event-details-layout">
+        <div className="event-details-main">
+          {event.banner_url && (
+            <img
+              src={event.banner_url}
+              alt={event.title}
+              className="event-details-banner"
+            />
+          )}
 
-      <p>
-        <strong>Date:</strong>{' '}
-        {event.event_date
-          ? new Date(event.event_date).toLocaleString('en-LK', {
-              timeZone: 'Asia/Colombo',
-              dateStyle: 'long',
-              timeStyle: 'short',
-            })
-          : 'TBA'}
-      </p>
+          <div className="event-info-panel">
+            <h2>Event Information</h2>
 
-      <h2>About This Event</h2>
-      <p>{event.description || 'No description available.'}</p>
+            <div className="event-info-item">
+              <strong>Location</strong>
+              <span>{event.venue || 'Venue TBA'}</span>
+            </div>
 
-      <h2>Available Ticket Types</h2>
+            <div className="event-info-item">
+              <strong>Date & Time</strong>
+              <span>{formattedDate}</span>
+            </div>
 
-      {ticketTiers.length === 0 ? (
-        <p>No ticket types available.</p>
-      ) : (
-        ticketTiers.map((tier) => (
-          <div key={tier.id}>
-            <h3>{tier.tier_name}</h3>
-
-            <p>
-              Price: LKR {Number(tier.price).toLocaleString('en-LK')}
-            </p>
-
-            <p>
-              Available Tickets: {tier.available_quantity}
-            </p>
-
-            {tier.available_quantity > 0 ? (
-              <Link to={`/events/${event.id}/book`}>
-                Book Tickets
-              </Link>
-            ) : (
-              <p>Sold Out</p>
-            )}
+            <div className="event-info-item">
+              <strong>Category</strong>
+              <span>{event.categories?.name || 'Not available'}</span>
+            </div>
           </div>
-        ))
-      )}
 
-      <p>
-        <Link to="/events">Back to All Events</Link>
-      </p>
+          <div className="event-description-panel">
+            <h2>About This Event</h2>
+            <p>
+              {event.description || 'No description available.'}
+            </p>
+          </div>
+        </div>
+
+        <aside className="event-tickets-panel">
+          <h2>Choose Your Tickets</h2>
+          <p>Select your preferred ticket type.</p>
+
+          {ticketTiers.length === 0 ? (
+            <p>No ticket types are available.</p>
+          ) : (
+            <div className="event-ticket-list">
+              {ticketTiers.map((tier) => {
+                const available = Number(tier.available_quantity);
+
+                return (
+                  <div className="event-ticket-card" key={tier.id}>
+                    <div className="event-ticket-header">
+                      <h3>{tier.tier_name}</h3>
+
+                      <span
+                        className={
+                          available > 0
+                            ? 'ticket-available'
+                            : 'ticket-sold-out'
+                        }
+                      >
+                        {available > 0 ? 'Available' : 'Sold Out'}
+                      </span>
+                    </div>
+
+                    <p className="event-ticket-price">
+                      LKR {Number(tier.price).toLocaleString('en-LK')}
+                    </p>
+
+                    <p className="event-ticket-quantity">
+                      {available} tickets remaining
+                    </p>
+
+                    {available > 0 ? (
+                      <Link
+                        to={`/events/${event.id}/book`}
+                        className="primary-button event-book-button"
+                      >
+                        Book Tickets
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        className="event-book-button"
+                        disabled
+                      >
+                        Sold Out
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <p className="event-booking-note">
+            Tickets are subject to availability.
+          </p>
+        </aside>
+      </div>
     </section>
   );
 }

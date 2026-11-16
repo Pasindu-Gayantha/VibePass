@@ -1,8 +1,18 @@
 
+import { Link } from 'react-router-dom';
+
 function Footer() {
   return (
-    <footer>
-      <p>© {new Date().getFullYear()} VibePass. All rights reserved.</p>
+    <footer className="site-footer">
+      <p>© {new Date().getFullYear()} VibePass</p>
+
+      <nav aria-label="Footer navigation">
+        <Link to="/">Home</Link>
+        <Link to="/events">Events</Link>
+        <Link to="/organizer-inquiry">Host an Event</Link>
+      </nav>
+
+      <p>Event experiences made simple.</p>
     </footer>
   );
 }
