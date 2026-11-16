@@ -383,9 +383,10 @@ function HomePage() {
                     )}
 
                     <div className="event-card-content">
-                      <p className="event-category">
-                        {event.categories?.name ||
-                          'Event'}
+                      <p
+                        className={`event-category category-${event.categories?.slug || 'other'}`}
+                        >
+                        {event.categories?.name || 'Event'}
                       </p>
 
                       <h3>{event.title}</h3>

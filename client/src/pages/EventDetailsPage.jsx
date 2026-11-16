@@ -91,7 +91,9 @@ function EventDetailsPage() {
       </Link>
 
       <div className="event-details-heading">
-        <span className="event-details-category">
+        <span
+          className={`event-details-category category-${event.categories?.slug || 'other'}`}
+        >
           {event.categories?.name || 'Live Event'}
         </span>
 

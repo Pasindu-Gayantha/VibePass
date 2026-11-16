@@ -282,9 +282,11 @@ function EventsPage() {
                     )}
 
                     <div className="all-events-card-body">
-                      <p className="all-events-category">
+                      <p
+                        className={`all-events-category category-${event.categories?.slug || 'other'}`}
+                      >
                         {event.categories?.name || 'Event'}
-                      </p>
+                      </p> 
 
                       <h3>{event.title}</h3>
 
