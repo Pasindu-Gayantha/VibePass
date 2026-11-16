@@ -1,0 +1,530 @@
+
+/* VibePass All Events Page */
+
+.all-events-page {
+  min-height: 80vh;
+  padding: 55px 24px 80px;
+  background: linear-gradient(
+    180deg,
+    #171322 0%,
+    #292038 55%,
+    #49375b 100%
+  );
+  color: #ffffff;
+}
+
+.all-events-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.all-events-heading {
+  margin-bottom: 30px;
+}
+
+.all-events-eyebrow {
+  color: #f39aca;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.all-events-heading h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(28px, 4vw, 42px);
+  color: #ffffff;
+}
+
+.all-events-heading > p:last-child {
+  color: #d6c8e3;
+  line-height: 1.6;
+}
+
+.all-events-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 14px;
+  padding: 20px;
+  margin-bottom: 35px;
+  border: 1px solid #514064;
+  border-radius: 14px;
+  background: rgba(19, 14, 32, 0.8);
+}
+
+.all-events-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.all-events-filter label {
+  color: #e8d4f1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.all-events-filter select,
+.all-events-filter input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #655175;
+  border-radius: 9px;
+  background: #2a2039;
+  color: #ffffff;
+  color-scheme: dark;
+}
+
+.all-events-clear,
+.all-events-empty button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #bd8dd7;
+  border-radius: 9px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.all-events-clear:hover,
+.all-events-empty button:hover {
+  background: #553572;
+}
+
+.all-events-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.all-events-results-heading h2 {
+  margin: 0;
+  color: #ffffff;
+}
+
+.all-events-results-heading span {
+  color: #dec6e9;
+  font-size: 14px;
+}
+
+/* Event Cards */
+
+.all-events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.all-events-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e5dbea;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #241831;
+}
+
+.all-events-card > img,
+.all-events-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.all-events-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2ebfa;
+  color: #7542ad;
+  font-weight: 700;
+}
+
+.all-events-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 20px;
+}
+
+.all-events-category {
+  margin: 0;
+  color: #7542ad;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.all-events-card-body h3 {
+  margin: 0;
+  color: #241831;
+  font-size: 19px;
+}
+
+.all-events-detail {
+  margin: 0;
+  color: #70647c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.all-events-price {
+  margin: 8px 0 0;
+  color: #6d3d98;
+  font-weight: 800;
+}
+
+.all-events-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 11px 16px;
+  border: 1px solid #7542ad;
+  border-radius: 9px;
+  color: #7542ad;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.all-events-view-button:hover {
+  background: #7542ad;
+  color: #ffffff;
+}
+
+.all-events-message {
+  color: #eadbef;
+}
+
+.all-events-empty {
+  padding: 45px 25px;
+  text-align: center;
+  border: 1px solid #59446d;
+  border-radius: 14px;
+  background: #281d38;
+}
+
+.all-events-empty h3 {
+  color: #ffffff;
+}
+
+.all-events-empty p {
+  color: #e2d4ec;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .all-events-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .all-events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .all-events-page {
+    padding: 35px 18px 60px;
+  }
+
+  .all-events-filters {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .all-events-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Events Page Footer Fix */
+
+body:has(.all-events-page) .site-footer {
+  margin-top: 0;
+  background: #171322;
+}
+
+.all-events-page {
+  margin-bottom: 0;
+}
+
+/* Professional All Events Cards */
+
+.all-events-card {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.all-events-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.25);
+}
+
+.all-events-card > img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.all-events-card:hover > img {
+  transform: scale(1.035);
+}
+
+/* =========================================
+   VIBEPASS EVENTS PAGE - PREMIUM POLISH
+========================================= */
+
+/* Typography */
+
+.all-events-page {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.all-events-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #f19aca;
+}
+
+.all-events-heading h1 {
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.9px;
+  line-height: 1.2;
+}
+
+.all-events-heading > p:last-child {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Section Heading */
+
+.all-events-results-heading h2 {
+  color: #ffffff;
+  font-size: clamp(23px, 2.3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.all-events-results-heading span {
+  color: #eab2d5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Premium Compact Grid */
+
+.all-events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Dark Event Card */
+
+.all-events-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+
+  background: #191523;
+  color: #ffffff;
+
+  border: 1px solid #3f3052;
+  border-radius: 14px;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.all-events-card:hover {
+  transform: translateY(-5px);
+  border-color: #a357cb;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Compact Banner */
+
+.all-events-card > img,
+.all-events-placeholder {
+  width: 100%;
+  height: 165px;
+  aspect-ratio: auto;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.all-events-card > img {
+  transition: filter 0.3s ease;
+}
+
+.all-events-card:hover > img {
+  filter: brightness(1.08);
+}
+
+/* Card Content */
+
+.all-events-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 9px;
+  padding: 17px;
+
+  background: #191523;
+}
+
+/* Category */
+
+.all-events-category {
+  margin: 0;
+  color: #e896d3;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Event Name */
+
+.all-events-card-body h3 {
+  margin: 0;
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+  line-height: 1.4;
+}
+
+/* Date and Venue */
+
+.all-events-detail {
+  margin: 0;
+  color: #aaa0ba;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Ticket Price */
+
+.all-events-price {
+  margin: auto 0 0;
+  padding-top: 10px;
+
+  color: #fb5caa;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* View Details */
+
+.all-events-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+
+  min-height: 36px;
+  padding: 8px 13px;
+  margin-top: 5px;
+
+  color: #ffffff;
+  background: #33203f;
+
+  border: 1px solid #80549e;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.all-events-view-button:hover {
+  color: #ffffff;
+  background: #a13cb7;
+  border-color: #c465d4;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .all-events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .all-events-card > img,
+  .all-events-placeholder {
+    height: 155px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .all-events-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .all-events-card > img,
+  .all-events-placeholder {
+    height: 185px;
+  }
+
+  .all-events-card-body {
+    padding: 16px;
+  }
+
+  .all-events-card-body h3 {
+    font-size: 16px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .all-events-card,
+  .all-events-card > img,
+  .all-events-view-button {
+    transition: none;
+  }
+}
