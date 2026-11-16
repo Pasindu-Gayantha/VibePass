@@ -26,8 +26,12 @@ function EventDetailsPage() {
           setEvent(data);
         }
       } catch (err) {
+        console.error('Failed to load event:', err);
+
         if (active) {
-          setError(err.message || 'Failed to load event.');
+          setError(
+            "We couldn't find the event you're looking for. Please check the event link or explore other events."
+          );
         }
       } finally {
         if (active) {
@@ -55,9 +59,12 @@ function EventDetailsPage() {
     return (
       <section className="event-details-page">
         <h1>Event Not Found</h1>
+
         <p role="alert">
-          {error || 'This event is not available.'}
+          {error ||
+            "We couldn't find the event you're looking for. Please check the event link or explore other events."}
         </p>
+
         <Link to="/events" className="secondary-button">
           Back to Events
         </Link>
@@ -65,8 +72,9 @@ function EventDetailsPage() {
     );
   }
 
-  const ticketTiers = [...(event.ticket_tiers || [])]
-    .sort((a, b) => Number(a.price) - Number(b.price));
+  const ticketTiers = [...(event.ticket_tiers || [])].sort(
+    (a, b) => Number(a.price) - Number(b.price)
+  );
 
   const formattedDate = event.event_date
     ? new Date(event.event_date).toLocaleString('en-LK', {
@@ -88,7 +96,10 @@ function EventDetailsPage() {
         </span>
 
         <h1>{event.title}</h1>
-        <p>Discover everything you need to know about this event.</p>
+
+        <p>
+          Discover everything you need to know about this event.
+        </p>
       </div>
 
       <div className="event-details-layout">
@@ -116,12 +127,15 @@ function EventDetailsPage() {
 
             <div className="event-info-item">
               <strong>Category</strong>
-              <span>{event.categories?.name || 'Not available'}</span>
+              <span>
+                {event.categories?.name || 'Not available'}
+              </span>
             </div>
           </div>
 
           <div className="event-description-panel">
             <h2>About This Event</h2>
+
             <p>
               {event.description || 'No description available.'}
             </p>
@@ -130,6 +144,7 @@ function EventDetailsPage() {
 
         <aside className="event-tickets-panel">
           <h2>Choose Your Tickets</h2>
+
           <p>Select your preferred ticket type.</p>
 
           {ticketTiers.length === 0 ? (
@@ -137,10 +152,15 @@ function EventDetailsPage() {
           ) : (
             <div className="event-ticket-list">
               {ticketTiers.map((tier) => {
-                const available = Number(tier.available_quantity);
+                const available = Number(
+                  tier.available_quantity
+                );
 
                 return (
-                  <div className="event-ticket-card" key={tier.id}>
+                  <div
+                    className="event-ticket-card"
+                    key={tier.id}
+                  >
                     <div className="event-ticket-header">
                       <h3>{tier.tier_name}</h3>
 
@@ -151,12 +171,17 @@ function EventDetailsPage() {
                             : 'ticket-sold-out'
                         }
                       >
-                        {available > 0 ? 'Available' : 'Sold Out'}
+                        {available > 0
+                          ? 'Available'
+                          : 'Sold Out'}
                       </span>
                     </div>
 
                     <p className="event-ticket-price">
-                      LKR {Number(tier.price).toLocaleString('en-LK')}
+                      LKR{' '}
+                      {Number(tier.price).toLocaleString(
+                        'en-LK'
+                      )}
                     </p>
 
                     <p className="event-ticket-quantity">
