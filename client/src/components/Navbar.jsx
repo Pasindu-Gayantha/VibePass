@@ -150,13 +150,11 @@ function Navbar() {
             Events
           </NavLink>
 
-          {role !== 'admin' && (
+          {user && role === 'organizer' && (
             <NavLink
-              to="/organizer-inquiry"
-              className="nav-link"
-              onClick={closeMenu}
+             to="/organizer-inquiry"
+             className="nav-link"
             >
-              <NavIcon name="host" />
               Host an Event
             </NavLink>
           )}
