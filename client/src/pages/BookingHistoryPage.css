@@ -1,0 +1,107 @@
+
+.booking-history-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 24px 85px;
+}
+
+.history-header {
+  margin-bottom: 32px;
+}
+
+.history-label {
+  color: #7542ad;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.history-header h1 {
+  margin: 12px 0;
+  color: #251b35;
+}
+
+.history-header p,
+.history-info p,
+.history-status-info p,
+.history-empty p {
+  color: #756a81;
+  line-height: 1.7;
+}
+
+.history-info,
+.history-status-info,
+.history-empty {
+  background: #ffffff;
+  border: 1px solid #e9e1f0;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(30, 20, 45, 0.05);
+}
+
+.history-info h2,
+.history-status-info h2,
+.history-empty h2 {
+  margin: 0 0 12px;
+  color: #251b35;
+}
+
+.history-status-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.history-status-list span {
+  background: #f2ebfa;
+  color: #7542ad;
+  border-radius: 25px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 55px 25px;
+}
+
+.history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #f2ebfa;
+  font-size: 30px;
+}
+
+.history-empty .primary-button {
+  display: inline-block;
+  margin-top: 22px;
+}
+
+.history-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 700px) {
+  .booking-history-page {
+    padding: 30px 16px 55px;
+  }
+
+  .history-info,
+  .history-status-info,
+  .history-empty {
+    padding: 24px 18px;
+  }
+
+  .history-actions {
+    justify-content: center;
+  }
+}

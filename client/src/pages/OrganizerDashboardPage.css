@@ -1,0 +1,91 @@
+
+.proposals-page {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 50px 24px 90px;
+}
+
+.proposals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.proposals-label {
+  color: #7542ad;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.proposals-header h1 {
+  margin: 12px 0;
+  color: #251b35;
+}
+
+.proposals-header p,
+.proposals-info p,
+.proposals-empty p {
+  color: #756a81;
+  line-height: 1.7;
+}
+
+.proposals-info,
+.proposals-empty {
+  background: #ffffff;
+  border: 1px solid #e9e1f0;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(30, 20, 45, 0.05);
+}
+
+.proposals-info h2,
+.proposals-empty h2 {
+  margin: 0 0 12px;
+  color: #251b35;
+}
+
+.proposal-status-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.proposal-status-list span {
+  padding: 10px 16px;
+  border-radius: 25px;
+  background: #f2ebfa;
+  color: #7542ad;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.proposals-empty {
+  text-align: center;
+  padding: 60px 25px;
+}
+
+.proposals-empty .secondary-button {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+  .proposals-page {
+    padding: 30px 16px 55px;
+  }
+
+  .proposals-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .proposals-info,
+  .proposals-empty {
+    padding: 24px 18px;
+  }
+}

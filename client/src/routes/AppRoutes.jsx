@@ -3,7 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 
 import ProtectedRoute from '../components/ProtectedRoute';
 import MainLayout from '../layouts/MainLayout';
-
+import OffersPage from '../pages/OffersPage';
 import HomePage from '../pages/HomePage';
 import EventsPage from '../pages/EventsPage';
 import EventDetailsPage from '../pages/EventDetailsPage';
@@ -31,6 +31,7 @@ function AppRoutes() {
         <Route path="/events/:eventId" element={<EventDetailsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/offers" element={<OffersPage />} />
 
         {/* Logged-in Users */}
         <Route element={<ProtectedRoute />}>

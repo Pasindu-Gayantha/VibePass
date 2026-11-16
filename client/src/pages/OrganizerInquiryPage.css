@@ -1,0 +1,78 @@
+
+.form-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+.host-form-card {
+  background: #ffffff;
+  border: 1px solid #e9e1f0;
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 8px 28px rgba(30, 20, 45, 0.06);
+}
+
+.host-form-card h2 {
+  margin: 0 0 12px;
+  color: #251b35;
+}
+
+.host-form-description {
+  color: #6b6178;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.host-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.host-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.host-form .form-group label {
+  font-weight: 600;
+  color: #30253d;
+}
+
+.host-form .form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #ddd3e9;
+  border-radius: 9px;
+  font: inherit;
+  background: #ffffff;
+  color: #251b35;
+}
+
+.host-form .form-group input:focus {
+  outline: 2px solid #7542ad;
+  outline-offset: 2px;
+}
+
+.host-form-note {
+  color: #746880;
+  font-size: 13px;
+}
+
+.host-form .primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .host-form-card {
+    padding: 24px 18px;
+  }
+
+  .form-container {
+    padding: 20px 16px 50px;
+  }
+}

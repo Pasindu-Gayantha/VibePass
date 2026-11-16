@@ -1,0 +1,88 @@
+
+.my-tickets-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 24px 85px;
+}
+
+.my-tickets-header {
+  margin-bottom: 32px;
+}
+
+.my-tickets-label {
+  color: #7542ad;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.my-tickets-header h1 {
+  margin: 12px 0;
+  color: #251b35;
+}
+
+.my-tickets-header p,
+.my-tickets-info p,
+.my-tickets-empty p {
+  color: #756a81;
+  line-height: 1.7;
+}
+
+.my-tickets-info,
+.my-tickets-empty {
+  background: #ffffff;
+  border: 1px solid #e9e1f0;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(30, 20, 45, 0.05);
+}
+
+.my-tickets-info h2,
+.my-tickets-empty h2 {
+  margin: 0 0 12px;
+  color: #251b35;
+}
+
+.my-tickets-empty {
+  text-align: center;
+  padding: 55px 25px;
+}
+
+.my-tickets-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #f2ebfa;
+  color: #7542ad;
+  font-size: 32px;
+}
+
+.my-tickets-empty .primary-button {
+  display: inline-block;
+  margin-top: 24px;
+}
+
+.my-tickets-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 700px) {
+  .my-tickets-page {
+    padding: 30px 16px 55px;
+  }
+
+  .my-tickets-info,
+  .my-tickets-empty {
+    padding: 26px 18px;
+  }
+
+  .my-tickets-actions {
+    justify-content: center;
+  }
+}
