@@ -182,11 +182,7 @@ function BookingPage() {
 
                     <span>
                       <strong>{item.tier_name}</strong>
-                      <small>
-                        {soldOut
-                          ? 'Sold Out'
-                          : `${stock} tickets available`}
-                      </small>
+                      {soldOut && <small>Sold Out</small>}
                     </span>
 
                     <strong>
