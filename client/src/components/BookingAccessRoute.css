@@ -1,0 +1,128 @@
+
+/* VibePass - Booking Access Restriction */
+
+body:has(.booking-access-page) {
+  background: #100e19;
+}
+
+section.booking-access-page {
+  width: 100%;
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 50px 20px 80px;
+  background: #100e19;
+  color: #ffffff;
+}
+
+.booking-access-card {
+  width: 100%;
+  max-width: 610px;
+  box-sizing: border-box;
+  padding: 48px 36px;
+  text-align: center;
+  background: #282136;
+  border: 1px solid #604a73;
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+
+.booking-access-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: rgba(232, 62, 135, 0.12);
+  border: 1px solid rgba(232, 62, 135, 0.4);
+  color: #ff91b8;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.booking-access-label {
+  color: #f19aca;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.booking-access-card h1 {
+  margin: 16px 0;
+  color: #ffffff;
+  font-size: clamp(27px, 4vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.booking-access-card p {
+  max-width: 490px;
+  margin: 12px auto;
+  color: #d4c6df;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.booking-access-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.booking-access-primary,
+.booking-access-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.booking-access-primary {
+  background: linear-gradient(110deg, #e83e87, #9c38c6);
+  color: #ffffff;
+}
+
+.booking-access-secondary {
+  background: #352744;
+  border: 1px solid #78548c;
+  color: #f1b5e5;
+}
+
+.booking-access-primary:hover,
+.booking-access-secondary:hover {
+  filter: brightness(1.12);
+  color: #ffffff;
+}
+
+.booking-access-page a:focus-visible {
+  outline: 2px solid #f19aca;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .booking-access-card {
+    padding: 34px 20px;
+  }
+
+  .booking-access-actions {
+    flex-direction: column;
+  }
+
+  .booking-access-primary,
+  .booking-access-secondary {
+    width: 100%;
+  }
+}

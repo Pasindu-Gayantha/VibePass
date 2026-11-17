@@ -5,66 +5,81 @@ import './BookingHistoryPage.css';
 function BookingHistoryPage() {
   return (
     <section className="booking-history-page">
-      <div className="history-header">
-        <p className="history-label">MY VIBEPASS</p>
 
+      {/* Page Heading */}
+      <div className="history-header">
         <h1>Booking History</h1>
 
         <p>
-          View your previous event bookings and track
-          their payment status.
+          View your event bookings, payment details
+          and issued tickets in one place.
         </p>
       </div>
 
+      {/* Booking Information */}
       <div className="history-info">
         <h2>Your Bookings</h2>
 
         <p>
-          Your booking records will appear here
-          after the booking system is connected.
+          Your completed booking records and event
+          tickets will appear here after backend
+          integration.
         </p>
       </div>
 
+      {/* Payment Status Information */}
       <div className="history-status-info">
-        <h2>Booking Payment Status</h2>
+        <h2>Payment Status</h2>
 
         <p>
-          Each booking will have a payment status
-          based on its processing result.
+          Each processed booking will show its
+          payment result.
         </p>
 
         <div className="history-status-list">
-          <span>Pending</span>
-          <span>Demo Paid</span>
-          <span>Failed</span>
-          <span>Cancelled</span>
+          <span className="history-paid">
+            Paid
+          </span>
+
+          <span className="history-failed">
+            Failed
+          </span>
         </div>
       </div>
 
+      {/* Empty State */}
       <div className="history-empty">
-        <div className="history-icon" aria-hidden="true">
-           📅
+        <div
+          className="history-icon"
+          aria-hidden="true"
+        >
+          🎟️
         </div>
 
-        <h2>Booking History Not Available Yet</h2>
+        <h2>No Booking Records Available Yet</h2>
 
         <p>
-          Your actual booking records, ticket quantities
-          and payment information will be available
-          after backend integration.
+          After backend integration, your booked
+          events, ticket details, QR codes and payment
+          results will appear here.
         </p>
 
-        <Link to="/events" className="primary-button">
+        <Link
+          to="/events"
+          className="history-explore-button"
+        >
           Explore Events
+          <span aria-hidden="true">→</span>
         </Link>
       </div>
 
+      {/* Navigation */}
       <div className="history-actions">
         <Link
           to="/my-tickets"
-          className="secondary-button"
+          className="history-back-button"
         >
-          Back to My Tickets
+          ← Back to My Tickets
         </Link>
       </div>
     </section>
