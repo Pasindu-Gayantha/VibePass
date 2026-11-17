@@ -70,6 +70,13 @@ function BookingPage() {
 
   const tiers = [...(event.ticket_tiers || [])]
     .sort((a, b) => Number(a.price) - Number(b.price));
+  
+  
+  const allSoldOut =
+    tiers.length > 0 &&
+    tiers.every(
+     (item) => Number(item.available_quantity) <= 0
+  );
 
   const tier = tiers.find(
     (item) => String(item.id) === selectedTier
@@ -144,6 +151,16 @@ function BookingPage() {
 
           <h3>Select Ticket Type</h3>
 
+          {allSoldOut && (
+            <div className="booking-sold-out-message" role="status">
+              <strong>Tickets Sold Out</strong>
+              <p>
+                 All ticket types for this event are currently
+                 sold out. Please explore other events.
+              </p>
+            </div>
+          )}
+          
           {tiers.length === 0 ? (
             <p>No ticket types available.</p>
           ) : (
