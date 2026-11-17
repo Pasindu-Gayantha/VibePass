@@ -1,48 +1,69 @@
 
+/* =========================================
+   VIBEPASS - PREMIUM 404 PAGE
+========================================= */
+
+body:has(.not-found-page) {
+  background: #100e19;
+}
+
+body:has(.not-found-page) .site-footer {
+  margin-top: 0;
+  background: #100e19;
+}
+
 .not-found-page {
-  min-height: 70vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 50px 20px;
+  min-height: 75vh;
+  padding: 55px 24px 80px;
+  background: #100e19;
+  color: #ffffff;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 .not-found-card {
   width: 100%;
   max-width: 650px;
   padding: 55px 35px;
-  background: #ffffff;
-  border: 1px solid #e9e1f0;
+  background: #21192e;
+  border: 1px solid #514064;
   border-radius: 20px;
   text-align: center;
-  box-shadow: 0 10px 35px rgba(30, 20, 45, 0.06);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
 .not-found-label {
-  color: #7542ad;
+  margin: 0;
+  color: #f39aca;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 3px;
 }
 
 .not-found-number {
   margin: 15px 0;
-  color: #7542ad;
+  color: #ff65ae;
   font-size: clamp(90px, 16vw, 150px);
   font-weight: 800;
   line-height: 1.1;
+  letter-spacing: -5px;
 }
 
 .not-found-card h1 {
-  color: #251b35;
   margin: 10px 0 15px;
+  color: #ffffff;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 800;
 }
 
 .not-found-description {
-  color: #756a81;
-  line-height: 1.7;
   max-width: 420px;
   margin: 0 auto;
+  color: #cbbfd8;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 .not-found-actions {
@@ -54,15 +75,85 @@
 }
 
 .not-found-actions a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.not-found-actions .primary-button {
+  background: linear-gradient(110deg, #e83e87, #9c38c6);
+  border: 1px solid transparent;
+  color: #ffffff;
+}
+
+.not-found-actions .secondary-button {
+  background: #30263e;
+  border: 1px solid #bd8dd7;
+  color: #ffffff;
+}
+
+.not-found-actions a:hover {
+  transform: translateY(-2px);
+}
+
+.not-found-actions .primary-button:hover {
+  filter: brightness(1.1);
+}
+
+.not-found-actions .secondary-button:hover {
+  background: #553572;
+}
+
+.not-found-actions a:focus-visible {
+  outline: 2px solid #f39aca;
+  outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
   .not-found-page {
-    padding: 30px 16px;
+    padding: 35px 16px 55px;
   }
 
   .not-found-card {
     padding: 40px 20px;
+  }
+
+  .not-found-number {
+    font-size: clamp(85px, 20vw, 120px);
+    letter-spacing: -3px;
+  }
+}
+
+@media (max-width: 400px) {
+  .not-found-card {
+    padding: 35px 16px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+  }
+
+  .not-found-actions a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-actions a {
+    transition: none;
+  }
+
+  .not-found-actions a:hover {
+    transform: none;
   }
 }

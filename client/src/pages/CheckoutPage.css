@@ -682,3 +682,118 @@ section.checkout-page .checkout-cancel-button:focus-visible {
     width: 100%;
   }
 }
+
+/* =========================================
+   VIBEPASS - OPTIONAL PROMO CODE
+========================================= */
+
+section.checkout-page .checkout-promo {
+  margin-top: 24px;
+  padding: 18px;
+  background: #21192e;
+  border: 1px solid #514064;
+  border-radius: 12px;
+}
+
+section.checkout-page .checkout-promo-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+section.checkout-page .checkout-promo-toggle input {
+  width: 17px;
+  height: 17px;
+  accent-color: #f43f94;
+}
+
+section.checkout-page .checkout-promo-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+section.checkout-page .checkout-promo-input input {
+  min-width: 0;
+  flex: 1;
+  min-height: 43px;
+  padding: 12px;
+  background: #352744;
+  border: 1px solid #78548c;
+  border-radius: 9px;
+  color: #ffffff;
+  font: inherit;
+}
+
+section.checkout-page .checkout-promo-input input::placeholder {
+  color: #a99ab8;
+}
+
+section.checkout-page .checkout-promo-input button {
+  padding: 11px 17px;
+  background: #553572;
+  border: 1px solid #bd8dd7;
+  border-radius: 9px;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+section.checkout-page .checkout-promo-input button:hover {
+  background: #7542ad;
+}
+
+section.checkout-page .checkout-promo-message {
+  margin: 12px 0 0;
+  color: #e5b0ef;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+section.checkout-page .checkout-promo-remove {
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #f19aca;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+section.checkout-page .checkout-discount-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  color: #96edba;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+section.checkout-page .checkout-promo-notice {
+  margin-top: 12px;
+  color: #c1b4cf;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+section.checkout-page .checkout-promo-input input:focus-visible,
+section.checkout-page .checkout-promo-input button:focus-visible,
+section.checkout-page .checkout-promo-remove:focus-visible {
+  outline: 2px solid #f19aca;
+  outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+  section.checkout-page .checkout-promo-input {
+    flex-direction: column;
+  }
+
+  section.checkout-page .checkout-promo-input button {
+    width: 100%;
+  }
+}
