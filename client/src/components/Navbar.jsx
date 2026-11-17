@@ -159,14 +159,16 @@ function Navbar() {
             </NavLink>
           )}
 
-          <NavLink
-            to="/offers"
-            className="nav-link"
-            onClick={closeMenu}
-          >
-            <NavIcon name="offers" />
-            Offers
-          </NavLink>
+          {role !== 'organizer' && (
+            <NavLink
+             to="/offers"
+             className="nav-link"
+             onClick={closeMenu}
+            >
+              <NavIcon name="offers" />
+              Offers
+            </NavLink>
+          )}
 
           {user && role === 'attendee' && (
             <NavLink

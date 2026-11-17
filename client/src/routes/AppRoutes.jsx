@@ -2,7 +2,12 @@
 import { Routes, Route } from 'react-router-dom';
 
 import ProtectedRoute from '../components/ProtectedRoute';
+import BookingAccessRoute from '../components/BookingAccessRoute';
 import MainLayout from '../layouts/MainLayout';
+import AdminCreateEventPage from '../pages/AdminCreateEventPage';
+import AdminManageEventsPage from '../pages/AdminManageEventsPage';
+import AdminEditEventPage from '../pages/AdminEditEventPage';
+
 import OffersPage from '../pages/OffersPage';
 import HomePage from '../pages/HomePage';
 import EventsPage from '../pages/EventsPage';
@@ -24,39 +29,112 @@ function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-
-        {/* Public Routes */}
+        {/* Public Pages */}
         <Route path="/" element={<HomePage />} />
         <Route path="/events" element={<EventsPage />} />
-        <Route path="/events/:eventId" element={<EventDetailsPage />} />
+
+        <Route
+          path="/events/:eventId"
+          element={<EventDetailsPage />}
+        />
+
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/offers" element={<OffersPage />} />
 
-        {/* Logged-in Users */}
+        {/* Profile - All Logged-in Roles */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/events/:eventId/book" element={<BookingPage />} />
-          <Route path="/my-tickets" element={<MyTicketsPage />} />
-          <Route path="/booking-history" element={<BookingHistoryPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/events/:eventId/checkout" element={<CheckoutPage />} />
-          <Route path="/payment-status/:orderId" element={<PaymentStatusPage />} />
+          <Route
+            path="/profile"
+            element={<ProfilePage />}
+          />
+        </Route>
+
+        {/* Booking Access Check */}
+        <Route element={<BookingAccessRoute />}>
+          {/* Login Required and Attendee Only */}
+          <Route element={<ProtectedRoute allowedRoles={['attendee']} />}>
+            <Route
+              path="/events/:eventId/book"
+              element={<BookingPage />}
+            />
+
+            <Route
+              path="/events/:eventId/checkout"
+              element={<CheckoutPage />}
+            />
+
+            <Route
+              path="/my-tickets"
+              element={<MyTicketsPage />}
+            />
+
+            <Route
+              path="/booking-history"
+              element={<BookingHistoryPage />}
+            />
+
+            <Route
+              path="/payment-status/:orderId"
+              element={<PaymentStatusPage />}
+            />
+          </Route>
         </Route>
 
         {/* Organizer Only */}
-        <Route element={<ProtectedRoute allowedRoles={['organizer']} />}>
-          <Route path="/organizer-inquiry" element={<OrganizerInquiryPage />} />
-          <Route path="/organizer/dashboard" element={<OrganizerDashboardPage />} />
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={['organizer']}
+            />
+          }
+        >
+          <Route
+            path="/organizer-inquiry"
+            element={<OrganizerInquiryPage />}
+          />
+
+          <Route
+            path="/organizer/dashboard"
+            element={<OrganizerDashboardPage />}
+          />
         </Route>
 
         {/* Admin Only */}
-        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
-          <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={['admin']}
+            />
+          }
+        >
+          <Route
+            path="/admin/events/:eventId/edit"
+            element={<AdminEditEventPage />}
+          />
+          
+          <Route
+            path="/admin/dashboard"
+            element={<AdminDashboardPage />}
+          />
+
+           {/* Manage Events Page */}
+           <Route
+             path="/admin/events"
+              element={<AdminManageEventsPage />}
+            />
         </Route>
 
-        {/* Not Found */}
-        <Route path="*" element={<NotFoundPage />} />
+        <Route
+            path="/admin/events/new"
+            element={<AdminCreateEventPage />}
+        />
 
+        {/* Not Found */}
+        <Route
+          path="*"
+          element={<NotFoundPage />}
+        />
       </Route>
     </Routes>
   );
