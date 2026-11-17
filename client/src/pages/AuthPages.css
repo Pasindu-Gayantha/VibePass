@@ -365,3 +365,157 @@
     min-height: 100px;
   }
 }
+
+/* =========================================
+   VIBEPASS - LOGIN & SIGNUP POLISH
+   Light Theme Only
+========================================= */
+
+/* Soft page background */
+
+.auth-page:not(.profile-page) {
+  background:
+    radial-gradient(
+      circle at 12% 15%,
+      rgba(185, 135, 235, 0.10),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(232, 62, 135, 0.07),
+      transparent 35%
+    ),
+    #faf8fd;
+}
+
+/* Authentication card */
+
+.auth-page:not(.profile-page) .auth-card {
+  border: 1px solid #ebe2f2;
+  border-radius: 20px;
+  box-shadow:
+    0 18px 50px rgba(54, 27, 83, 0.08);
+  transition: box-shadow 0.25s ease;
+}
+
+/* Welcome / Join badge */
+
+.auth-page:not(.profile-page) .auth-tag {
+  background: #f3eafa;
+  color: #7837ac;
+}
+
+/* Form inputs */
+
+.auth-page:not(.profile-page)
+.auth-field input {
+  min-height: 48px;
+  border-radius: 10px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.auth-page:not(.profile-page)
+.auth-field input:hover:not(:disabled) {
+  border-color: #b89bd0;
+}
+
+.auth-page:not(.profile-page)
+.auth-field input:focus {
+  border-color: #a045bd;
+  box-shadow:
+    0 0 0 4px rgba(160, 69, 189, 0.11);
+}
+
+/* Primary buttons */
+
+.auth-page:not(.profile-page)
+.auth-submit {
+  min-height: 49px;
+  background:
+    linear-gradient(
+      110deg,
+      #e83e87,
+      #9c38c6
+    );
+  border-radius: 10px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.auth-page:not(.profile-page)
+.auth-submit:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      110deg,
+      #d82e7a,
+      #842cae
+    );
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 20px rgba(156, 56, 198, 0.20);
+}
+
+.auth-page:not(.profile-page)
+.auth-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Account type cards */
+
+.auth-page:not(.profile-page)
+.account-type-card {
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.auth-page:not(.profile-page)
+.account-type-card:hover {
+  transform: translateY(-2px);
+}
+
+.auth-page:not(.profile-page)
+.account-type-card.selected {
+  background: #f7effc;
+  border-color: #a143c3;
+}
+
+/* Login / Signup switch links */
+
+.auth-page:not(.profile-page)
+.auth-switch a {
+  color: #8734b3;
+  text-decoration: none;
+}
+
+.auth-page:not(.profile-page)
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .auth-page:not(.profile-page) {
+    padding: 32px 16px 60px;
+  }
+
+  .auth-page:not(.profile-page) .auth-card {
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page:not(.profile-page) .auth-submit,
+  .auth-page:not(.profile-page) .account-type-card {
+    transition: none;
+    transform: none;
+  }
+}
