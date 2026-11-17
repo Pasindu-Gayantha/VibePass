@@ -1,0 +1,197 @@
+
+/* Premium VibePass Navbar */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  z-index: 100;
+  padding: 15px 4%;
+  background: #171322;
+  border-bottom: 1px solid #342744;
+  color: #f5edff;
+}
+
+.site-header .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: #f6b9ef;
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.6px;
+}
+
+.brand-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ed4f9e;
+}
+
+.navbar-content {
+  display: contents;
+}
+
+.site-header .main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.site-header .main-nav .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #d9cde6;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: normal;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.site-header .main-nav .nav-link:hover {
+  background: #2d233b;
+  color: #ffffff;
+}
+
+.site-header .main-nav .nav-link.active {
+  background: #38243f;
+  color: #ff84bf;
+}
+
+.nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.site-header .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.site-header .nav-actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.site-header .nav-actions a:hover {
+  transform: translateY(-1px);
+}
+
+.site-header .login-button {
+  color: #f0e4ff;
+  background: transparent;
+  border: 1px solid #655079;
+}
+
+.site-header .login-button:hover {
+  background: #30263e;
+}
+
+.site-header .signup-button,
+.site-header .admin-button {
+  color: #ffffff;
+  background: linear-gradient(110deg, #e83e87, #8a3fc2);
+  border: 1px solid transparent;
+}
+
+.site-header .signup-button:hover,
+.site-header .admin-button:hover {
+  background: linear-gradient(110deg, #f05299, #9f53d4);
+}
+
+.mobile-menu-button {
+  display: none;
+}
+
+/* Tablet and Mobile */
+
+@media (max-width: 1100px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 15px 20px;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid #584367;
+    border-radius: 10px;
+    color: #f6b9ef;
+    background: #2a2038;
+    font-size: 23px;
+    cursor: pointer;
+  }
+
+  .navbar-content {
+    display: none;
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .navbar-content.menu-open {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 18px;
+  }
+
+  .site-header .navbar-content .main-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .site-header .navbar-content .main-nav .nav-link {
+    display: flex;
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 14px;
+  }
+
+  .site-header .navbar-content .nav-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    padding-top: 16px;
+    border-top: 1px solid #40314f;
+  }
+
+  .site-header .navbar-content .nav-actions a {
+    display: flex;
+    width: 100%;
+    text-align: center;
+    padding: 13px 16px;
+  }
+}

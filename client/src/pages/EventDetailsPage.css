@@ -1,0 +1,762 @@
+
+/* =========================================
+   VIBEPASS - PREMIUM EVENT DETAILS PAGE
+========================================= */
+
+/* Page Background */
+
+body:has(.event-details-page) {
+  background: #100e19;
+}
+
+body:has(.event-details-page) .site-footer {
+  margin-top: 0;
+  background: #100e19;
+}
+
+.event-details-page {
+  width: 100%;
+  max-width: 1160px;
+  min-height: 75vh;
+  margin: 0 auto;
+  padding: 42px 24px 80px;
+
+  color: #ffffff;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================================
+   BACK LINK
+========================================= */
+
+.event-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 28px;
+
+  color: #dca1f2;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.event-back-link:hover {
+  color: #ff74b5;
+}
+
+/* =========================================
+   EVENT HEADING
+========================================= */
+
+.event-details-heading {
+  margin-bottom: 28px;
+}
+
+.event-details-category {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 13px;
+
+  background: rgba(244, 63, 148, 0.12);
+  border: 1px solid rgba(244, 63, 148, 0.35);
+  border-radius: 30px;
+
+  color: #fb78b9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.event-details-heading h1 {
+  margin: 15px 0 12px;
+
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.event-details-heading p {
+  margin: 0;
+
+  color: #aaa1b9;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   MAIN TWO COLUMN LAYOUT
+========================================= */
+
+.event-details-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.55fr)
+    minmax(300px, 1fr);
+
+  align-items: start;
+  gap: 24px;
+}
+
+.event-details-main {
+  min-width: 0;
+}
+
+/* =========================================
+   EVENT BANNER
+========================================= */
+
+.event-details-banner {
+  display: block;
+
+  width: 100%;
+  height: 330px;
+  max-height: none;
+
+  object-fit: cover;
+  object-position: center;
+
+  border: 1px solid #443054;
+  border-radius: 16px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================
+   SHARED DARK PANELS
+========================================= */
+
+.event-info-panel,
+.event-description-panel,
+.event-tickets-panel {
+  background: #191522;
+
+  border: 1px solid #392d49;
+  border-radius: 16px;
+
+  padding: 24px;
+
+  color: #ffffff;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.event-info-panel,
+.event-description-panel {
+  margin-top: 20px;
+}
+
+.event-info-panel h2,
+.event-description-panel h2,
+.event-tickets-panel h2 {
+  margin: 0 0 19px;
+
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+}
+
+/* =========================================
+   EVENT INFORMATION
+========================================= */
+
+.event-info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 18px;
+  padding: 15px 0;
+
+  border-bottom: 1px solid #352a43;
+}
+
+.event-info-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.event-info-item strong {
+  color: #eee7f4;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.event-info-item span {
+  color: #b8adc7;
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ABOUT EVENT
+========================================= */
+
+.event-description-panel p {
+  margin: 0;
+
+  color: #b9aec8;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* =========================================
+   TICKET SELECTION PANEL
+========================================= */
+
+.event-tickets-panel {
+  position: sticky;
+  top: 24px;
+
+  background: #16121e;
+  border: 1px solid #493154;
+}
+
+.event-tickets-panel h2 {
+  margin-bottom: 9px;
+}
+
+.event-tickets-panel > p {
+  margin: 0 0 22px;
+
+  color: #a99db8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Ticket List */
+
+.event-ticket-list {
+  display: grid;
+  gap: 14px;
+}
+
+/* Individual Ticket Card */
+
+.event-ticket-card {
+  padding: 19px;
+
+  background: #201928;
+  border: 1px solid #443251;
+  border-radius: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.event-ticket-card:hover {
+  background: #261c31;
+  border-color: #9953b7;
+  transform: translateY(-2px);
+}
+
+/* Ticket Header */
+
+.event-ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.event-ticket-header h3 {
+  margin: 0;
+
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+}
+
+/* Availability Badges */
+
+.ticket-available,
+.ticket-sold-out {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 10px;
+
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ticket-available {
+  background: rgba(43, 184, 112, 0.13);
+  border: 1px solid rgba(69, 205, 137, 0.25);
+  color: #76e2a8;
+}
+
+.ticket-sold-out {
+  background: rgba(237, 73, 96, 0.13);
+  border: 1px solid rgba(237, 73, 96, 0.25);
+  color: #ff8a9b;
+}
+
+/* Ticket Price */
+
+.event-ticket-price {
+  margin: 17px 0 7px;
+
+  color: #fb65aa;
+
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+}
+
+/* Remaining Tickets */
+
+.event-ticket-quantity {
+  margin: 0 0 18px;
+
+  color: #aca0b9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BOOK TICKETS BUTTON
+========================================= */
+
+.event-tickets-panel .event-book-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 43px;
+
+  padding: 12px 16px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    110deg,
+    #e83e87 0%,
+    #9c38c6 100%
+  );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+
+  box-sizing: border-box;
+  cursor: pointer;
+
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.event-tickets-panel .event-book-button:hover:not(:disabled) {
+  color: #ffffff;
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 22px rgba(232, 62, 135, 0.24);
+}
+
+.event-tickets-panel .event-book-button:disabled {
+  background: #39313f;
+  color: #8f869a;
+  border: 1px solid #4a3e51;
+
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Booking Note */
+
+.event-tickets-panel .event-booking-note {
+  margin: 19px 0 0;
+
+  color: #90869f;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   LOADING AND ERROR STATES
+========================================= */
+
+.event-details-page > p {
+  color: #bdb1ca;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.event-details-page > h1 {
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.event-details-page > p[role="alert"] {
+  color: #e8bdd1;
+}
+
+/* Error State Back Button */
+
+.event-details-page > .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 15px;
+  padding: 11px 18px;
+
+  border: 1px solid #a05fc6;
+  border-radius: 9px;
+
+  background: #30203f;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.event-details-page > .secondary-button:hover {
+  background: #7e40ac;
+  color: #ffffff;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .event-details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .event-tickets-panel {
+    position: static;
+  }
+
+  .event-details-banner {
+    height: 340px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .event-details-page {
+    padding: 25px 17px 55px;
+  }
+
+  .event-back-link {
+    margin-bottom: 22px;
+  }
+
+  .event-details-heading {
+    margin-bottom: 23px;
+  }
+
+  .event-details-heading h1 {
+    font-size: clamp(27px, 7vw, 35px);
+    letter-spacing: -0.6px;
+  }
+
+  .event-details-heading p {
+    font-size: 13px;
+  }
+
+  .event-details-layout {
+    gap: 18px;
+  }
+
+  .event-details-banner {
+    height: 215px;
+    border-radius: 12px;
+  }
+
+  .event-info-panel,
+  .event-description-panel,
+  .event-tickets-panel {
+    padding: 19px;
+    border-radius: 13px;
+  }
+
+  .event-info-panel,
+  .event-description-panel {
+    margin-top: 17px;
+  }
+
+  .event-info-panel h2,
+  .event-description-panel h2,
+  .event-tickets-panel h2 {
+    font-size: 18px;
+  }
+
+  .event-info-item {
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px 0;
+  }
+
+  .event-info-item span {
+    text-align: left;
+  }
+
+  .event-ticket-card {
+    padding: 16px;
+  }
+
+  .event-ticket-price {
+    font-size: 24px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .event-back-link,
+  .event-ticket-card,
+  .event-tickets-panel .event-book-button {
+    transition: none;
+  }
+
+  .event-ticket-card:hover,
+  .event-tickets-panel .event-book-button:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   EVENT DETAILS - COLOUR BALANCE
+========================================= */
+
+/* Keep the main dark background unchanged */
+
+/* Softer purple information panels */
+.event-info-panel,
+.event-description-panel {
+  background: #282136;
+  border: 1px solid #514064;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12);
+}
+
+/* Ticket panel */
+.event-tickets-panel {
+  background: #241d31;
+  border: 1px solid #514064;
+}
+
+/* Individual ticket cards */
+.event-ticket-card {
+  background: #30263e;
+  border: 1px solid #604a73;
+}
+
+.event-ticket-card:hover {
+  background: #392b48;
+  border-color: #b165cc;
+}
+
+/* Improve text readability */
+.event-info-item {
+  border-bottom-color: #514064;
+}
+
+.event-info-item strong {
+  color: #ffffff;
+}
+
+.event-info-item span,
+.event-description-panel p {
+  color: #d0c4dc;
+}
+
+.event-tickets-panel > p,
+.event-ticket-quantity {
+  color: #c1b4cf;
+}
+
+/* =========================================
+   PREMIUM BACK TO ALL EVENTS BUTTON
+========================================= */
+
+.event-back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  min-height: 40px;
+  padding: 10px 16px;
+  margin-bottom: 28px;
+
+  border: 1px solid rgba(212, 142, 236, 0.4);
+  border-radius: 10px;
+
+  background: rgba(142, 76, 180, 0.13);
+  color: #e9b6f2;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.event-back-link:hover {
+  background: rgba(232, 62, 135, 0.16);
+  border-color: #e83e87;
+  color: #ffffff;
+  transform: translateX(-3px);
+}
+
+.event-back-link:focus-visible {
+  outline: 2px solid #f19aca;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .event-back-link {
+    min-height: 38px;
+    padding: 9px 13px;
+    font-size: 12px;
+    margin-bottom: 22px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .event-back-link {
+    transition: none;
+  }
+
+  .event-back-link:hover {
+    transform: none;
+  }
+}
+
+/* Event Details category badge */
+
+.event-details-category.category-live-concerts {
+  background: #40212d;
+  border-color: #b54b68;
+  color: #ff8fa9;
+}
+
+.event-details-category.category-edm-festivals {
+  background: #192c48;
+  border-color: #428bd4;
+  color: #82caff;
+}
+
+.event-details-category.category-acoustic-nights {
+  background: #3b3020;
+  border-color: #b68c47;
+  color: #ffd28b;
+}
+
+.event-details-category.category-dj-nightlife {
+  background: #352044;
+  border-color: #a65ad1;
+  color: #e3a3ff;
+}
+
+/* All Tickets Sold Out */
+
+.event-details-page .event-all-sold-out {
+  padding: 13px 16px;
+  border: 1px solid rgba(232, 62, 135, 0.4);
+  border-radius: 10px;
+  background: rgba(232, 62, 135, 0.1);
+  color: #ffafcb;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.event-details-page .event-all-sold-out {
+  padding: 13px 16px;
+  border: 1px solid rgba(232, 62, 135, 0.4);
+  border-radius: 10px;
+  background: rgba(232, 62, 135, 0.1);
+  color: #ffafcb;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Sold Out Message */
+
+.event-details-page .event-all-sold-out {
+  padding: 13px 16px;
+  border: 1px solid rgba(232, 62, 135, 0.4);
+  border-radius: 10px;
+  background: rgba(232, 62, 135, 0.1);
+  color: #ffafcb;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Sold Out Badge */
+
+.event-details-page .event-sold-out-badge {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 7px 15px;
+  background: rgba(232, 62, 135, 0.14);
+  border: 1px solid rgba(232, 62, 135, 0.4);
+  border-radius: 20px;
+  color: #ffafcb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Sold Out Ticket Card */
+
+.event-details-page .event-ticket-card.sold-out {
+  opacity: 0.65;
+}
+
+.event-details-page .event-ticket-card.sold-out .event-book-button {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
