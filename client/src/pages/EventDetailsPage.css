@@ -697,3 +697,66 @@ body:has(.event-details-page) .site-footer {
   border-color: #a65ad1;
   color: #e3a3ff;
 }
+
+/* All Tickets Sold Out */
+
+.event-details-page .event-all-sold-out {
+  padding: 13px 16px;
+  border: 1px solid rgba(232, 62, 135, 0.4);
+  border-radius: 10px;
+  background: rgba(232, 62, 135, 0.1);
+  color: #ffafcb;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.event-details-page .event-all-sold-out {
+  padding: 13px 16px;
+  border: 1px solid rgba(232, 62, 135, 0.4);
+  border-radius: 10px;
+  background: rgba(232, 62, 135, 0.1);
+  color: #ffafcb;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Sold Out Message */
+
+.event-details-page .event-all-sold-out {
+  padding: 13px 16px;
+  border: 1px solid rgba(232, 62, 135, 0.4);
+  border-radius: 10px;
+  background: rgba(232, 62, 135, 0.1);
+  color: #ffafcb;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Sold Out Badge */
+
+.event-details-page .event-sold-out-badge {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 7px 15px;
+  background: rgba(232, 62, 135, 0.14);
+  border: 1px solid rgba(232, 62, 135, 0.4);
+  border-radius: 20px;
+  color: #ffafcb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Sold Out Ticket Card */
+
+.event-details-page .event-ticket-card.sold-out {
+  opacity: 0.65;
+}
+
+.event-details-page .event-ticket-card.sold-out .event-book-button {
+  cursor: not-allowed;
+  opacity: 0.65;
+}

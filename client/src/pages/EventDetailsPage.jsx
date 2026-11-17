@@ -50,7 +50,7 @@ function EventDetailsPage() {
   if (loading) {
     return (
       <main className="event-details-page">
-        <p>Loading event details...</p>
+        <p role="status">Loading event details...</p>
       </main>
     );
   }
@@ -61,8 +61,7 @@ function EventDetailsPage() {
         <h1>Event Not Found</h1>
 
         <p role="alert">
-          {error ||
-            "We couldn't find the event you're looking for. Please check the event link or explore other events."}
+          {error || 'Event not found.'}
         </p>
 
         <Link to="/events" className="secondary-button">
@@ -72,40 +71,47 @@ function EventDetailsPage() {
     );
   }
 
+  // Sort tickets by price
   const ticketTiers = [...(event.ticket_tiers || [])].sort(
     (a, b) => Number(a.price) - Number(b.price)
   );
 
+  // Check whether every ticket type is sold out
+  const allSoldOut =
+    ticketTiers.length > 0 &&
+    ticketTiers.every(
+      (tier) =>
+        Number(tier.available_quantity) <= 0
+    );
+
+  // Event date
   const formattedDate = event.event_date
-    ? new Date(event.event_date).toLocaleString('en-LK', {
-        timeZone: 'Asia/Colombo',
-        dateStyle: 'long',
-        timeStyle: 'short',
-      })
+    ? new Date(event.event_date).toLocaleString(
+        'en-LK',
+        {
+          timeZone: 'Asia/Colombo',
+          dateStyle: 'long',
+          timeStyle: 'short',
+        }
+      )
     : 'Date TBA';
 
   return (
     <section className="event-details-page">
-      <Link to="/events" className="event-back-link">
-        ← Back to All Events
+
+      {/* Back to events */}
+      <Link
+        to="/events"
+        className="event-back-link"
+      >
+        ← Back to Events
       </Link>
 
-      <div className="event-details-heading">
-        <span
-          className={`event-details-category category-${event.categories?.slug || 'other'}`}
-        >
-          {event.categories?.name || 'Live Event'}
-        </span>
-
-        <h1>{event.title}</h1>
-
-        <p>
-          Discover everything you need to know about this event.
-        </p>
-      </div>
-
       <div className="event-details-layout">
+
+        {/* Event information */}
         <div className="event-details-main">
+
           {event.banner_url && (
             <img
               src={event.banner_url}
@@ -114,90 +120,102 @@ function EventDetailsPage() {
             />
           )}
 
-          <div className="event-info-panel">
-            <h2>Event Information</h2>
+          <div className="event-details-content">
 
-            <div className="event-info-item">
-              <strong>Location</strong>
-              <span>{event.venue || 'Venue TBA'}</span>
-            </div>
+            <h1>{event.title}</h1>
 
-            <div className="event-info-item">
-              <strong>Date & Time</strong>
-              <span>{formattedDate}</span>
-            </div>
-
-            <div className="event-info-item">
-              <strong>Category</strong>
-              <span>
-                {event.categories?.name || 'Not available'}
+            {allSoldOut && (
+              <span className="event-sold-out-badge">
+                SOLD OUT
               </span>
+            )}
+
+            <div className="event-details-meta">
+              <p>
+                <strong>Date:</strong>{' '}
+                {formattedDate}
+              </p>
+
+              <p>
+                <strong>Venue:</strong>{' '}
+                {event.venue || 'TBA'}
+              </p>
+
+              {event.location && (
+                <p>
+                  <strong>Location:</strong>{' '}
+                  {event.location}
+                </p>
+              )}
+
+              {event.category?.name && (
+                <p>
+                  <strong>Category:</strong>{' '}
+                  {event.category.name}
+                </p>
+              )}
             </div>
-          </div>
 
-          <div className="event-description-panel">
-            <h2>About This Event</h2>
+            {event.description && (
+              <div className="event-description">
+                <h2>About This Event</h2>
+                <p>{event.description}</p>
+              </div>
+            )}
 
-            <p>
-              {event.description || 'No description available.'}
-            </p>
           </div>
         </div>
 
-        <aside className="event-tickets-panel">
-          <h2>Choose Your Tickets</h2>
+        {/* Ticket information */}
+        <aside className="event-ticket-section">
 
-          <p>Select your preferred ticket type.</p>
+          <h2>Available Tickets</h2>
 
           {ticketTiers.length === 0 ? (
-            <p>No ticket types are available.</p>
+            <p>
+              Ticket information is not available yet.
+            </p>
           ) : (
             <div className="event-ticket-list">
+
               {ticketTiers.map((tier) => {
-                const available = Number(
-                  tier.available_quantity
+                const available = Math.max(
+                  0,
+                  Number(tier.available_quantity) || 0
                 );
+
+                const price = Number(tier.price);
+                const soldOut = available === 0;
 
                 return (
                   <div
-                    className="event-ticket-card"
                     key={tier.id}
+                    className={`event-ticket-card ${
+                      soldOut ? 'sold-out' : ''
+                    }`}
                   >
-                    <div className="event-ticket-header">
-                      <h3>{tier.tier_name}</h3>
 
-                      <span
-                        className={
-                          available > 0
-                            ? 'ticket-available'
-                            : 'ticket-sold-out'
-                        }
-                      >
-                        {available > 0
-                          ? 'Available'
-                          : 'Sold Out'}
-                      </span>
+                    <div className="event-ticket-info">
+
+                      <h3>
+                        {tier.tier_name}
+                      </h3>
+
+                      <p className="event-ticket-price">
+                        {Number.isFinite(price)
+                          ? `LKR ${price.toLocaleString('en-LK')}`
+                          : 'Price TBA'}
+                      </p>
+
+                      <p className="event-ticket-availability">
+                        {soldOut
+                          ? 'Sold Out'
+                          : `${available} tickets available`}
+                      </p>
+
                     </div>
 
-                    <p className="event-ticket-price">
-                      LKR{' '}
-                      {Number(tier.price).toLocaleString(
-                        'en-LK'
-                      )}
-                    </p>
-
-                    <p className="event-ticket-quantity">
-                      {available} tickets remaining
-                    </p>
-
-                    {available > 0 ? (
-                      <Link
-                        to={`/events/${event.id}/book`}
-                        className="primary-button event-book-button"
-                      >
-                        Book Tickets
-                      </Link>
-                    ) : (
+                    {soldOut ? (
                       <button
                         type="button"
                         className="event-book-button"
@@ -205,16 +223,33 @@ function EventDetailsPage() {
                       >
                         Sold Out
                       </button>
+                    ) : (
+                      <Link
+                        to={`/events/${event.id}/book`}
+                        className="primary-button event-book-button"
+                      >
+                        Book Tickets
+                      </Link>
                     )}
+
                   </div>
                 );
               })}
+
             </div>
           )}
 
-          <p className="event-booking-note">
-            Tickets are subject to availability.
-          </p>
+          {/* All tickets sold out message */}
+          {allSoldOut ? (
+            <p className="event-booking-note event-all-sold-out">
+              All tickets for this event are sold out.
+            </p>
+          ) : (
+            <p className="event-booking-note">
+              Tickets are subject to availability.
+            </p>
+          )}
+
         </aside>
       </div>
     </section>
