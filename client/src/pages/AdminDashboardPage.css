@@ -1,0 +1,728 @@
+
+/* VibePass Admin Dashboard */
+
+body:has(.admin-page) {
+  background: #100e19;
+}
+
+section.admin-page {
+  width: 100%;
+  max-width: 1120px;
+  min-height: 75vh;
+  margin: 0 auto;
+  padding: 48px 24px 85px;
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+section.admin-page .admin-page-header {
+  margin-bottom: 32px;
+}
+
+section.admin-page .admin-page-label {
+  color: #c084fc;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+section.admin-page .admin-page-header h1 {
+  margin: 12px 0;
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 800;
+}
+
+section.admin-page .admin-page-header p,
+section.admin-page .admin-overview > p,
+section.admin-page .admin-management > p,
+section.admin-page .admin-notice p {
+  color: #cbbfd8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Main Panels */
+
+section.admin-page .admin-overview,
+section.admin-page .admin-management,
+section.admin-page .admin-notice {
+  margin-bottom: 24px;
+  padding: 30px;
+  background: #282136;
+  border: 1px solid #514064;
+  border-radius: 16px;
+}
+
+section.admin-page .admin-overview h2,
+section.admin-page .admin-management h2,
+section.admin-page .admin-notice h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* Statistics */
+
+section.admin-page .admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 26px;
+}
+
+section.admin-page .admin-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 20px;
+  background: #352744;
+  border: 1px solid #604a73;
+  border-radius: 12px;
+}
+
+section.admin-page .admin-stat-card span {
+  color: #d2c3de;
+  font-size: 13px;
+}
+
+section.admin-page .admin-stat-card strong {
+  color: #ff85b5;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+section.admin-page .admin-stat-card small {
+  color: #b9aec8;
+  font-size: 11px;
+}
+
+/* Review Section */
+
+section.admin-page .admin-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+section.admin-page .admin-section-heading p {
+  color: #cbbfd8;
+  font-size: 13px;
+}
+
+section.admin-page .admin-refresh-button {
+  padding: 10px 17px;
+  background: #352744;
+  color: #e5b0ef;
+  border: 1px solid #78548c;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+section.admin-page .admin-refresh-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Filters */
+
+section.admin-page .admin-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+section.admin-page .admin-filter-bar button {
+  padding: 10px 16px;
+  background: #352744;
+  color: #dfcfe9;
+  border: 1px solid #604a73;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+section.admin-page .admin-filter-bar button.active {
+  background: linear-gradient(110deg, #e83e87, #9c38c6);
+  border-color: #d85cbd;
+  color: #ffffff;
+}
+
+/* Messages */
+
+section.admin-page .admin-success-message,
+section.admin-page .admin-error-message {
+  padding: 15px 18px;
+  margin: 18px 0;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+section.admin-page .admin-success-message {
+  background: rgba(39, 190, 125, 0.13);
+  border: 1px solid rgba(39, 190, 125, 0.4);
+  color: #a8f0c9;
+}
+
+section.admin-page .admin-error-message {
+  background: rgba(235, 75, 105, 0.13);
+  border: 1px solid rgba(235, 75, 105, 0.4);
+  color: #ffb4c1;
+}
+
+section.admin-page .admin-empty-state {
+  padding: 45px 20px;
+  background: #30263e;
+  border: 1px dashed #78548c;
+  border-radius: 12px;
+  color: #d4c6df;
+  text-align: center;
+}
+
+section.admin-page .admin-empty-state h3 {
+  color: #ffffff;
+}
+
+/* Proposal Cards */
+
+section.admin-page .admin-proposal-list {
+  display: grid;
+  gap: 20px;
+}
+
+section.admin-page .admin-proposal-card {
+  min-width: 0;
+  padding: 25px;
+  background: #30263e;
+  border: 1px solid #604a73;
+  border-radius: 14px;
+}
+
+section.admin-page .admin-proposal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #604a73;
+}
+
+section.admin-page .admin-proposal-category {
+  margin: 0 0 8px;
+  color: #ff85b5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+section.admin-page .admin-proposal-top h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Status Labels */
+
+section.admin-page .admin-proposal-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+section.admin-page .status-pending {
+  color: #ffd48b;
+  background: rgba(255, 180, 70, 0.12);
+  border: 1px solid rgba(255, 180, 70, 0.35);
+}
+
+section.admin-page .status-approved {
+  color: #9debc5;
+  background: rgba(39, 190, 125, 0.12);
+  border: 1px solid rgba(39, 190, 125, 0.35);
+}
+
+section.admin-page .status-rejected {
+  color: #ffafbb;
+  background: rgba(235, 75, 105, 0.12);
+  border: 1px solid rgba(235, 75, 105, 0.35);
+}
+
+/* Proposal Details */
+
+section.admin-page .admin-proposal-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 25px;
+  padding: 25px 0;
+}
+
+section.admin-page .admin-proposal-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+section.admin-page .admin-proposal-details span {
+  color: #bbaecb;
+  font-size: 12px;
+}
+
+section.admin-page .admin-proposal-details strong {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Description */
+
+section.admin-page .admin-proposal-text {
+  margin-bottom: 15px;
+  padding: 17px;
+  background: #3b2e49;
+  border: 1px solid #604a73;
+  border-radius: 10px;
+}
+
+section.admin-page .admin-proposal-text h4 {
+  margin: 0 0 9px;
+  color: #ff99c6;
+  font-size: 13px;
+}
+
+section.admin-page .admin-proposal-text p {
+  margin: 0;
+  color: #ded2e8;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+section.admin-page .admin-proposal-text a {
+  color: #f19aca;
+  overflow-wrap: anywhere;
+}
+
+section.admin-page .admin-proposal-reference {
+  padding-top: 12px;
+  color: #aa9ab9;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* Approve / Reject */
+
+section.admin-page .admin-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #604a73;
+}
+
+section.admin-page .admin-approve-button,
+section.admin-page .admin-reject-button {
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+section.admin-page .admin-approve-button {
+  color: #ffffff;
+  background: #16885c;
+  border: 1px solid #279c72;
+}
+
+section.admin-page .admin-reject-button {
+  color: #ffc4ce;
+  background: rgba(235, 75, 105, 0.12);
+  border: 1px solid #a34b69;
+}
+
+section.admin-page .admin-review-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+section.admin-page .admin-review-note {
+  padding-top: 14px;
+  border-top: 1px solid #604a73;
+  color: #cbbfd8;
+  font-size: 12px;
+}
+
+/* Other Management Tools */
+
+section.admin-page .admin-management-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+
+section.admin-page .admin-management-card {
+  padding: 22px;
+  background: #352744;
+  border: 1px solid #604a73;
+  border-radius: 12px;
+}
+
+section.admin-page .admin-management-card h3 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+section.admin-page .admin-management-card p {
+  margin-bottom: 18px;
+  color: #cbbfd8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+section.admin-page .admin-section-status {
+  display: inline-block;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #49365c;
+  color: #e7b9f3;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Security Notice */
+
+section.admin-page .admin-notice {
+  border-left: 4px solid #be5fc4;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  section.admin-page .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  section.admin-page {
+    padding: 30px 16px 55px;
+  }
+
+  section.admin-page .admin-overview,
+  section.admin-page .admin-management,
+  section.admin-page .admin-notice {
+    padding: 22px 18px;
+  }
+
+  section.admin-page .admin-stats-grid,
+  section.admin-page .admin-management-grid,
+  section.admin-page .admin-proposal-details {
+    grid-template-columns: 1fr;
+  }
+
+  section.admin-page .admin-proposal-card {
+    padding: 18px;
+  }
+
+  section.admin-page .admin-section-heading {
+    align-items: flex-start;
+  }
+
+  section.admin-page .admin-review-actions {
+    flex-direction: column;
+  }
+
+  section.admin-page .admin-review-actions button {
+    width: 100%;
+  }
+}
+
+/* Admin Create Event Navigation */
+
+section.admin-page .admin-header-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+section.admin-page .admin-create-event-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #e83e87, #9c38c6);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+
+section.admin-page .admin-create-event-button:hover {
+  filter: brightness(1.12);
+  color: #ffffff;
+}
+
+section.admin-page .admin-header-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+section.admin-page .admin-manage-event-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+  border: 1px solid #78548c;
+  border-radius: 10px;
+  background: #352744;
+  color: #f1b5e5;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+section.admin-page .admin-manage-event-button:hover {
+  background: #49345a;
+  color: white;
+}
+/* Append to the existing AdminDashboardPage.css */
+section.admin-page .admin-header-actions { display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap; }
+section.admin-page .admin-theme-toggle { min-height:44px; padding:11px 17px; border:1px solid #78548c; border-radius:10px; background:#30263e; color:#f5c5eb; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+section.admin-page .admin-highlight-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; margin:25px 0 22px; }
+section.admin-page .admin-highlight-card { display:flex; flex-direction:column; gap:10px; padding:23px 19px; border-radius:14px; background:#30263e; border:1px solid #604a73; }
+section.admin-page .admin-highlight-card:nth-child(1) { border-top:3px solid #bc8df1; }
+section.admin-page .admin-highlight-card:nth-child(2) { border-top:3px solid #71c9ae; }
+section.admin-page .admin-highlight-card:nth-child(3) { border-top:3px solid #7fb9ea; }
+section.admin-page .admin-highlight-card:nth-child(4) { border-top:3px solid #f6ac84; }
+section.admin-page .admin-highlight-card span { font-size:13px; color:#d8cbe2; }
+section.admin-page .admin-highlight-card strong { color:white; font-size:28px; }
+section.admin-page .admin-highlight-card small { color:#beaecd; font-size:11px; line-height:1.5; }
+/* Only the admin dashboard changes to light. Navbar, footer and all other pages remain unchanged. */
+body:has(section.admin-page.admin-light-mode) { background:#f5f2fa; }
+section.admin-page.admin-light-mode { color:#261b34; }
+section.admin-page.admin-light-mode :is(.admin-overview,.admin-management,.admin-notice,.admin-proposal-card,.admin-management-card,.admin-stat-card,.admin-highlight-card) { background:#fff !important; border-color:#e1d4eb !important; box-shadow:0 5px 20px rgba(24,12,42,.05); }
+section.admin-page.admin-light-mode :is(h1,h2,h3,h4,.admin-highlight-card strong,.admin-proposal-details strong,.admin-proposal-top h3,.admin-stat-card strong) { color:#261b34 !important; }
+section.admin-page.admin-light-mode :is(.admin-page-header > p:not(.admin-page-label),.admin-overview > p,.admin-management > p,.admin-notice p,.admin-highlight-card span,.admin-highlight-card small,.admin-proposal-details span,.admin-proposal-text p) { color:#6c5c78 !important; }
+section.admin-page.admin-light-mode .admin-theme-toggle { background:#ede4f5; color:#593876; border-color:#c5abd5; }
+section.admin-page.admin-light-mode .admin-proposal-text { background:#f6f1fa !important; border-color:#e1d4eb !important; }
+section.admin-page.admin-light-mode .admin-proposal-reference { color:#795f89 !important; }
+@media(max-width:900px) { section.admin-page .admin-highlight-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:500px) { section.admin-page .admin-highlight-stats { grid-template-columns:1fr; } }
+
+
+/* Improve text readability in Admin Light Theme */
+
+.admin-page.admin-light .admin-stat-card span,
+.admin-page.admin-light .admin-stat-card small,
+.admin-page.admin-light .admin-management-card p,
+.admin-page.admin-light .admin-overview > p,
+.admin-page.admin-light .admin-management > p,
+.admin-page.admin-light .admin-page-header p {
+  color: #655572;
+}
+
+.admin-page.admin-light .admin-stat-card strong {
+  color: #251b35;
+}
+
+/* =============================================
+   ADMIN DASHBOARD – STATISTICS ICONS
+============================================= */
+
+section.admin-page .admin-highlight-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+}
+
+section.admin-page .admin-highlight-heading > span:last-child {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e6d8f0;
+}
+
+section.admin-page .admin-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+section.admin-page .events-icon {
+  background: rgba(184, 109, 242, 0.16);
+  color: #d2a2ff;
+}
+
+section.admin-page .published-icon {
+  background: rgba(55, 195, 148, 0.16);
+  color: #65e5b6;
+}
+
+section.admin-page .tickets-icon {
+  background: rgba(90, 165, 235, 0.16);
+  color: #8ac6ff;
+}
+
+section.admin-page .revenue-icon {
+  background: rgba(235, 166, 92, 0.16);
+  color: #ffca86;
+}
+
+/* =============================================
+   ADMIN LIGHT THEME – CONTRAST FIX
+   Actual class: admin-light-mode
+============================================= */
+
+/* Main text and descriptions */
+
+section.admin-page.admin-light-mode
+:is(
+  .admin-page-header p,
+  .admin-overview > p,
+  .admin-management > p,
+  .admin-notice p,
+  .admin-management-card p,
+  .admin-stat-card span,
+  .admin-stat-card small,
+  .admin-highlight-card small,
+  .admin-proposal-details span,
+  .admin-proposal-text p
+) {
+  color: #584766 !important;
+}
+
+/* Statistics headings */
+
+section.admin-page.admin-light-mode
+.admin-highlight-heading > span:last-child {
+  color: #372543 !important;
+}
+
+/* Main statistics numbers */
+
+section.admin-page.admin-light-mode
+.admin-highlight-card strong,
+section.admin-page.admin-light-mode
+.admin-stat-card strong {
+  color: #251b35 !important;
+}
+
+/* Statistics card icons */
+
+section.admin-page.admin-light-mode
+.events-icon {
+  background: #f1e3fc;
+  color: #773ab1;
+}
+
+section.admin-page.admin-light-mode
+.published-icon {
+  background: #dcf7eb;
+  color: #087c56;
+}
+
+section.admin-page.admin-light-mode
+.tickets-icon {
+  background: #e1efff;
+  color: #2468b8;
+}
+
+section.admin-page.admin-light-mode
+.revenue-icon {
+  background: #fff0df;
+  color: #ae5d16;
+}
+
+/* Proposal detail labels */
+
+section.admin-page.admin-light-mode
+.admin-proposal-details span {
+  color: #5c476b !important;
+}
+
+/* Proposal text boxes */
+
+section.admin-page.admin-light-mode
+.admin-proposal-text {
+  background: #f7f3fb !important;
+  border-color: #ddcee8 !important;
+}
+
+section.admin-page.admin-light-mode
+.admin-proposal-text p {
+  color: #493754 !important;
+}
+
+/* Management cards */
+
+section.admin-page.admin-light-mode
+.admin-management-card {
+  background: #ffffff !important;
+  border-color: #ded0e9 !important;
+}
+
+section.admin-page.admin-light-mode
+.admin-management-card p {
+  color: #594765 !important;
+}
+
+/* Status helper text */
+
+section.admin-page.admin-light-mode
+.admin-section-status {
+  background: #eee4f6;
+  color: #57336d;
+}
+
+/* Responsive icons */
+
+@media (max-width: 600px) {
+  section.admin-page .admin-highlight-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    font-size: 18px;
+  }
+
+  section.admin-page .admin-highlight-heading {
+    gap: 9px;
+  }
+}

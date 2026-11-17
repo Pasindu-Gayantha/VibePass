@@ -1,0 +1,347 @@
+
+/* =========================================
+   VIBEPASS - PREMIUM PAYMENT STATUS
+========================================= */
+
+/* Page Background */
+
+body:has(.payment-status-page) {
+  background: #100e19;
+}
+
+body:has(.payment-status-page) .site-footer {
+  margin-top: 0;
+  background: #100e19;
+}
+
+/* Main Container */
+
+section.payment-status-page {
+  width: 100%;
+  max-width: 850px;
+  min-height: 75vh;
+  margin: 0 auto;
+  padding: 48px 24px 90px;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+section.payment-status-page .payment-status-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+section.payment-status-page .payment-status-label {
+  margin: 0 0 12px;
+
+  color: #c084fc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+section.payment-status-page .payment-status-header h1 {
+  margin: 0 0 13px;
+
+  color: #ffffff;
+  font-size: clamp(29px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+}
+
+section.payment-status-page .payment-status-header p {
+  margin: 0;
+  color: #cbbfd8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   PAYMENT CARD
+========================================= */
+
+section.payment-status-page .payment-status-card {
+  padding: 45px 38px;
+
+  background: #282136;
+  border: 1px solid #514064;
+  border-radius: 18px;
+
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+}
+
+/* Status Icon */
+
+section.payment-status-page .payment-status-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+
+  background: #412b55;
+  border: 1px solid #78548c;
+  border-radius: 50%;
+
+  color: #f19aca;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+/* Not Verified Badge */
+
+section.payment-status-page .payment-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 16px;
+  margin-bottom: 19px;
+
+  background: rgba(192, 132, 252, 0.12);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  border-radius: 25px;
+
+  color: #d7adff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Main Status Heading */
+
+section.payment-status-page .payment-status-card h2 {
+  margin: 0 0 13px;
+
+  color: #ffffff;
+  font-size: clamp(21px, 3vw, 26px);
+  font-weight: 800;
+}
+
+/* Description */
+
+section.payment-status-page
+.payment-status-description {
+  max-width: 570px;
+  margin: 0 auto;
+
+  color: #cbbfd8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   ORDER INFORMATION
+========================================= */
+
+section.payment-status-page .payment-order-information {
+  margin-top: 30px;
+  padding: 8px 22px;
+
+  background: #30263e;
+  border: 1px solid #604a73;
+  border-radius: 13px;
+}
+
+section.payment-status-page .payment-order-details,
+section.payment-status-page .payment-current-state {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+
+  padding: 18px 0;
+  border-bottom: 1px solid #514064;
+
+  text-align: left;
+}
+
+section.payment-status-page .payment-current-state {
+  border-bottom: none;
+}
+
+section.payment-status-page
+.payment-order-details span,
+section.payment-status-page
+.payment-current-state span {
+  color: #cbbfd8;
+  font-size: 13px;
+}
+
+section.payment-status-page
+.payment-order-details strong {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+section.payment-status-page
+.payment-current-state strong {
+  color: #d7adff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =========================================
+   VERIFICATION NOTE
+========================================= */
+
+section.payment-status-page .payment-status-note {
+  max-width: 580px;
+  margin: 23px auto 0;
+
+  color: #c1b4cf;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+section.payment-status-page .payment-status-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+  margin-top: 30px;
+}
+
+/* Primary Action */
+
+section.payment-status-page .payment-history-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  min-height: 46px;
+  padding: 12px 22px;
+
+  background: linear-gradient(
+    110deg,
+    #e83e87,
+    #9c38c6
+  );
+
+  border-radius: 10px;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+section.payment-status-page
+.payment-history-button:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(232, 62, 135, 0.24);
+}
+
+/* Secondary Action */
+
+section.payment-status-page .payment-events-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+  padding: 12px 22px;
+
+  background: rgba(142, 76, 180, 0.14);
+  border: 1px solid #78548c;
+  border-radius: 10px;
+
+  color: #e5b0ef;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+section.payment-status-page
+.payment-events-button:hover {
+  background: #50315f;
+  color: #ffffff;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+section.payment-status-page a:focus-visible {
+  outline: 2px solid #f19aca;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  section.payment-status-page {
+    padding: 30px 16px 55px;
+  }
+
+  section.payment-status-page .payment-status-card {
+    padding: 30px 18px;
+  }
+
+  section.payment-status-page .payment-order-information {
+    padding: 6px 16px;
+  }
+
+  section.payment-status-page
+  .payment-order-details,
+  section.payment-status-page
+  .payment-current-state {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  section.payment-status-page
+  .payment-order-details strong {
+    text-align: left;
+  }
+
+  section.payment-status-page .payment-status-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  section.payment-status-page
+  .payment-history-button,
+  section.payment-status-page
+  .payment-events-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.payment-status-page
+  .payment-history-button {
+    transition: none;
+  }
+
+  section.payment-status-page
+  .payment-history-button:hover {
+    transform: none;
+  }
+}

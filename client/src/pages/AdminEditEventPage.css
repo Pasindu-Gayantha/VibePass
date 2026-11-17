@@ -1,0 +1,22 @@
+body:has(.admin-edit-page) { background:#100e19; }
+.admin-edit-page { max-width:850px; margin:auto; padding:48px 24px 90px; min-height:75vh; color:#fff; }
+.admin-edit-back { display:inline-flex; padding:10px 15px; border:1px solid #78548c; border-radius:10px; color:#f19aca; background:#30263e; text-decoration:none; margin-bottom:26px; }
+.admin-edit-kicker { font-size:12px; font-weight:800; color:#f19aca; letter-spacing:1.5px; }
+.admin-edit-page h1 { font-size:clamp(28px,4vw,40px); margin:8px 0 12px; color:white; }
+.admin-edit-page > p { color:#cbbfd8; line-height:1.7; }
+.admin-edit-form,.admin-edit-success { display:flex; flex-direction:column; gap:21px; padding:32px; border:1px solid #514064; border-radius:17px; background:#282136; margin-top:28px; }
+.admin-edit-form label { display:flex; flex-direction:column; gap:9px; font-size:14px; font-weight:700; color:#e8dfee; }
+.admin-edit-form :is(input:not([type=checkbox]),textarea,select) { width:100%; box-sizing:border-box; padding:13px 14px; min-height:47px; border:1px solid #78548c; border-radius:10px; background:#352744; color:white; font:inherit; font-size:15px; }
+.admin-edit-form textarea { resize:vertical; }
+.admin-edit-form :is(input,textarea,select):focus-visible { outline:2px solid #f19aca; outline-offset:2px; }
+.admin-edit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.admin-edit-form h2 { margin:10px 0 0; padding-bottom:12px; font-size:19px; color:#f19aca; border-bottom:1px solid #514064; }
+.admin-edit-form .admin-edit-check { flex-direction:row; align-items:center; }
+.admin-edit-check input { width:19px; height:19px; accent-color:#e83e87; }
+.admin-edit-note { color:#cbbfd8; font-size:13px; }
+.admin-edit-error { color:#ffc2cf; border:1px solid #99465c; background:#482638; padding:14px; border-radius:10px; }
+.admin-edit-save,.admin-edit-success button { background:linear-gradient(110deg,#e83e87,#9c38c6); border:0; border-radius:10px; padding:14px; font:inherit; font-size:14px; font-weight:800; color:white; cursor:pointer; }
+.admin-edit-save:disabled { opacity:.6; cursor:not-allowed; }
+.admin-edit-success { border-color:#358767; background:#243b36; }
+.admin-edit-success h2 { color:#a5f3cb; }
+@media(max-width:650px) { .admin-edit-page{padding:30px 16px 60px;} .admin-edit-form{padding:20px;} .admin-edit-grid{grid-template-columns:1fr;} }
