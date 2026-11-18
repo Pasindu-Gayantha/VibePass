@@ -7,14 +7,24 @@ const router = Router();
 // GET /api/me - Returns authenticated user details and profile
 router.get('/me', authenticate, async (req, res, next) => {
   try {
-    let profile = null;
-    if (adminClient) {
-      const { data } = await adminClient
-        .from('user_profiles')
-        .select('id, full_name, email, phone, role')
-        .eq('id', req.user.id)
-        .single();
-      profile = data;
+    if (!adminClient) {
+      return res.status(503).json({
+        success: false,
+        message: 'Database service unavailable',
+      });
+    }
+
+    const { data, error } = await adminClient
+      .from('user_profiles')
+      .select('id, full_name, email, phone, role')
+      .eq('id', req.user.id)
+      .single();
+
+    if (error || !data) {
+      return res.status(404).json({
+        success: false,
+        message: 'User profile not found',
+      });
     }
 
     return res.status(200).json({
@@ -24,7 +34,7 @@ router.get('/me', authenticate, async (req, res, next) => {
           id: req.user.id,
           email: req.user.email,
         },
-        profile,
+        profile: data,
       },
     });
   } catch (err) {

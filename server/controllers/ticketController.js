@@ -18,8 +18,9 @@ export async function handleCheckInTicket(req, res, next) {
   try {
     const { ticket_hash } = req.body;
     const callerRole = req.profile?.role || 'admin';
+    const callerUserId = req.user.id;
 
-    const result = await checkInTicket(ticket_hash, callerRole);
+    const result = await checkInTicket(ticket_hash, callerRole, callerUserId);
 
     return res.status(200).json(result);
   } catch (err) {
