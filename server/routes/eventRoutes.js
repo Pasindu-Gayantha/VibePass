@@ -7,7 +7,10 @@ const router = Router();
 router.get('/', async (_req, res, next) => {
   try {
     if (!adminClient) {
-      return res.status(200).json({ success: true, data: [] });
+      return res.status(503).json({
+        success: false,
+        message: 'Database service unavailable',
+      });
     }
 
     const { data, error } = await adminClient
@@ -47,7 +50,10 @@ router.get('/', async (_req, res, next) => {
 router.get('/:id', async (req, res, next) => {
   try {
     if (!adminClient) {
-      return res.status(200).json({ success: true, data: null });
+      return res.status(503).json({
+        success: false,
+        message: 'Database service unavailable',
+      });
     }
 
     const { data, error } = await adminClient

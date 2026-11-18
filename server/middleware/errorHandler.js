@@ -1,16 +1,21 @@
 export function errorHandler(err, _req, res, _next) {
-  console.error('API Error:', {
-    name: err.name,
-    message: err.message,
-    code: err.code || 'UNKNOWN',
-    stack: process.env.NODE_ENV === 'development' ? err.stack : undefined,
-  });
+  // Check for Zod validation errors across versions
+  const isZod =
+    err.name === 'ZodError' ||
+    err.constructor?.name === 'ZodError' ||
+    Array.isArray(err.issues);
 
-  if (err.name === 'ZodError') {
+  if (isZod) {
+    const rawIssues = err.issues || err.errors || [];
+    const formattedErrors = rawIssues.map((e) => ({
+      field: Array.isArray(e.path) ? e.path.join('.') : String(e.path || ''),
+      message: e.message,
+    }));
+
     return res.status(400).json({
       success: false,
       message: 'Validation failed',
-      errors: err.errors ? err.errors.map((e) => ({ field: e.path.join('.'), message: e.message })) : undefined,
+      errors: formattedErrors,
     });
   }
 

@@ -8,7 +8,9 @@ export async function getAttendeeTickets(callerUserId) {
   }
 
   if (!adminClient) {
-    return [];
+    const error = new Error('Database service unavailable.');
+    error.statusCode = 503;
+    throw error;
   }
 
   const { data, error } = await adminClient
@@ -50,29 +52,48 @@ export async function getAttendeeTickets(callerUserId) {
   return data || [];
 }
 
-export async function checkInTicket(ticketHash, callerRole) {
+export async function checkInTicket(ticketHash, callerRole, callerUserId) {
   if (callerRole !== 'admin' && callerRole !== 'organizer') {
     const error = new Error('Forbidden. Only admin or organizer can check in tickets.');
     error.statusCode = 403;
     throw error;
   }
 
-  if (!ticketHash || typeof ticketHash !== 'string') {
+  if (!ticketHash || typeof ticketHash !== 'string' || !ticketHash.trim()) {
     const error = new Error('Ticket hash is required.');
     error.statusCode = 400;
     throw error;
   }
 
   if (!adminClient) {
-    return {
-      success: true,
-      message: 'Ticket checked in successfully (Demo)',
-      ticket_hash: ticketHash,
-      is_checked_in: true,
-    };
+    const error = new Error('Database service unavailable.');
+    error.statusCode = 503;
+    throw error;
   }
 
-  // Find ticket
+  const cleanHash = ticketHash.trim();
+
+  // 1. Try atomic database check-in RPC if installed
+  try {
+    const { data: rpcData, error: rpcError } = await adminClient.rpc('check_in_vibepass_ticket', {
+      p_ticket_hash: cleanHash,
+      p_caller_user_id: callerUserId || null,
+    });
+
+    if (!rpcError && rpcData) {
+      return rpcData;
+    }
+
+    if (rpcError && rpcError.code === 'P0001') {
+      const error = new Error(rpcError.message || 'Check-in failed.');
+      error.statusCode = rpcError.message?.toLowerCase().includes('not found') ? 404 : 409;
+      throw error;
+    }
+  } catch (rpcErr) {
+    if (rpcErr.statusCode) throw rpcErr;
+  }
+
+  // 2. Structured query and atomic compare-and-swap
   const { data: ticket, error: fetchError } = await adminClient
     .from('issued_tickets')
     .select(`
@@ -95,7 +116,7 @@ export async function checkInTicket(ticketHash, callerRole) {
         )
       )
     `)
-    .eq('ticket_hash', ticketHash.trim())
+    .eq('ticket_hash', cleanHash)
     .maybeSingle();
 
   if (fetchError || !ticket) {
@@ -116,15 +137,23 @@ export async function checkInTicket(ticketHash, callerRole) {
     throw error;
   }
 
-  // Update check-in status
-  const { error: updateError } = await adminClient
+  // Atomic update: only update if is_checked_in is still false at execution time
+  const { data: updatedRows, error: updateError } = await adminClient
     .from('issued_tickets')
     .update({ is_checked_in: true })
     .eq('id', ticket.id)
-    .eq('is_checked_in', false);
+    .eq('is_checked_in', false)
+    .select('id');
 
   if (updateError) {
     throw updateError;
+  }
+
+  // If 0 rows were updated, a concurrent request already checked this ticket in
+  if (!updatedRows || updatedRows.length === 0) {
+    const conflict = new Error('Ticket has already been checked in concurrently. Entry denied.');
+    conflict.statusCode = 409;
+    throw conflict;
   }
 
   return {
