@@ -3,24 +3,22 @@ import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../services/supabaseClient';
-import './AdminDashboardPage.css';
+import { apiRequest } from '../services/apiClient';
 import AdminTicketCheckIn from '../components/AdminTicketCheckIn';
+import './AdminDashboardPage.css';
 
 const adminSections = [
   {
     title: 'Event Management',
-    description:
-      'Review published events and manage event listings.',
+    description: 'Review published events and manage event listings.',
   },
   {
     title: 'User Management',
-    description:
-      'Manage registered accounts and authorized roles.',
+    description: 'Manage registered accounts and authorized roles.',
   },
   {
     title: 'Bookings & Tickets',
-    description:
-      'Monitor bookings, payments and issued tickets.',
+    description: 'Monitor bookings, payments and issued tickets.',
   },
 ];
 
@@ -33,9 +31,7 @@ const categoryNames = {
 
 function formatDate(value) {
   if (!value) return 'Not provided';
-
   const date = new Date(`${value}T12:00:00`);
-
   if (Number.isNaN(date.getTime())) return value;
 
   return date.toLocaleDateString('en-LK', {
@@ -47,12 +43,8 @@ function formatDate(value) {
 
 function formatSubmitted(value) {
   if (!value) return 'Not available';
-
   const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return 'Not available';
-  }
+  if (Number.isNaN(date.getTime())) return 'Not available';
 
   return date.toLocaleString('en-LK', {
     timeZone: 'Asia/Colombo',
@@ -67,7 +59,6 @@ function formatPrice(value) {
   }
 
   const price = Number(value);
-
   return Number.isFinite(price)
     ? `LKR ${price.toLocaleString('en-LK')}`
     : 'Not provided';
@@ -77,7 +68,6 @@ function statusLabel(status) {
   if (status === 'pending') return 'Pending Review';
   if (status === 'approved') return 'Approved';
   if (status === 'rejected') return 'Rejected';
-
   return 'Unknown Status';
 }
 
@@ -92,29 +82,107 @@ function AdminDashboardPage() {
   const [processingId, setProcessingId] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
   const [lightTheme, setLightTheme] = useState(false);
+
   const [eventStats, setEventStats] = useState(null);
   const [eventStatsError, setEventStatsError] = useState(false);
 
+  const [salesStats, setSalesStats] = useState(null);
+  const [salesStatsError, setSalesStatsError] = useState(false);
+
+  // Event statistics
   useEffect(() => {
     if (authLoading || role !== 'admin' || !user?.id) return;
+
     let active = true;
+
     async function fetchEventStats() {
       setEventStatsError(false);
+
       const { data, error: statsError } = await supabase
-        .from('events').select('id,status');
+        .from('events')
+        .select('id, status');
+
       if (!active) return;
-      if (statsError) { setEventStatsError(true); setEventStats(null); return; }
+
+      if (statsError) {
+        setEventStatsError(true);
+        setEventStats(null);
+        return;
+      }
+
       const records = data || [];
+
       setEventStats({
         total: records.length,
-        published: records.filter(item => item.status === 'published').length,
-        drafts: records.filter(item => item.status === 'draft').length
+        published: records.filter(
+          (item) => item.status === 'published'
+        ).length,
+        drafts: records.filter(
+          (item) => item.status === 'draft'
+        ).length,
       });
     }
+
     fetchEventStats();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [authLoading, role, user?.id, refreshKey]);
 
+  // Tickets Sold and Demo Revenue
+  useEffect(() => {
+    if (authLoading || role !== 'admin' || !user?.id) return;
+
+    let active = true;
+
+    async function fetchSalesStats() {
+      setSalesStatsError(false);
+      setSalesStats(null);
+
+      try {
+        const { data: authData, error: authError } =
+          await supabase.auth.getSession();
+
+        const token = authData?.session?.access_token;
+
+        if (authError || !token) {
+          throw new Error('Admin login required.');
+        }
+
+        const response = await apiRequest(
+          '/tickets/admin/stats',
+          {
+            method: 'GET',
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (!active) return;
+
+        if (!response?.success || !response?.data) {
+          throw new Error('Unable to load sales statistics.');
+        }
+
+        setSalesStats(response.data);
+      } catch (err) {
+        if (!active) return;
+
+        console.error('Admin sales statistics:', err);
+        setSalesStatsError(true);
+        setSalesStats(null);
+      }
+    }
+
+    fetchSalesStats();
+
+    return () => {
+      active = false;
+    };
+  }, [authLoading, role, user?.id, refreshKey]);
+
+  // Load organizer proposals
   const loadProposals = useCallback(async () => {
     if (authLoading) return;
 
@@ -154,12 +222,9 @@ function AdminDashboardPage() {
         .order('created_at', { ascending: false });
 
       if (fetchError) throw fetchError;
-
       setProposals(data || []);
     } catch (err) {
-      setError(
-        err?.message || 'Could not load event proposals.'
-      );
+      setError(err?.message || 'Could not load event proposals.');
       setProposals([]);
     } finally {
       setLoading(false);
@@ -185,23 +250,17 @@ function AdminDashboardPage() {
   const filteredProposals =
     filter === 'all'
       ? proposals
-      : proposals.filter(
-          (item) => item.status === filter
-        );
+      : proposals.filter((item) => item.status === filter);
 
   async function handleReview(proposal, decision) {
-    if (processingId || role !== 'admin' || !user?.id) {
-      return;
-    }
+    if (processingId || role !== 'admin' || !user?.id) return;
 
     if (proposal.status !== 'pending') {
       setError('This proposal is no longer pending.');
       return;
     }
 
-    if (!['approved', 'rejected'].includes(decision)) {
-      return;
-    }
+    if (!['approved', 'rejected'].includes(decision)) return;
 
     const action = decision === 'approved'
       ? 'approve'
@@ -263,8 +322,7 @@ function AdminDashboardPage() {
       });
 
       setError(
-        err?.message ||
-        'Could not update proposal status.'
+        err?.message || 'Could not update proposal status.'
       );
     } finally {
       setProcessingId('');
@@ -272,7 +330,9 @@ function AdminDashboardPage() {
   }
 
   return (
-    <section className={`admin-page ${lightTheme ? 'admin-light-mode' : ''}`}>
+    <section
+      className={`admin-page ${lightTheme ? 'admin-light-mode' : ''}`}
+    >
       <header className="admin-page-header">
         <p className="admin-page-label">
           VIBEPASS ADMIN PORTAL
@@ -284,12 +344,17 @@ function AdminDashboardPage() {
           Review organizer proposals and manage
           the VibePass platform.
         </p>
+
         <div className="admin-header-actions">
-          <button type="button" className="admin-theme-toggle"
+          <button
+            type="button"
+            className="admin-theme-toggle"
             aria-pressed={lightTheme}
-            onClick={() => setLightTheme(value => !value)}>
+            onClick={() => setLightTheme((value) => !value)}
+          >
             {lightTheme ? 'Dark Theme 🌙' : 'Light Theme ☀️'}
           </button>
+
           <Link
             to="/admin/events"
             className="admin-manage-event-button"
@@ -307,79 +372,106 @@ function AdminDashboardPage() {
         </div>
       </header>
 
+      {/* Platform statistics */}
       <section
-  className="admin-highlight-stats"
-  aria-label="Platform statistics"
->
-  <div className="admin-highlight-card">
-    <div className="admin-highlight-heading">
-      <span className="admin-highlight-icon events-icon" aria-hidden="true">
-        📅
-      </span>
-      <span>Total Events</span>
-    </div>
+        className="admin-highlight-stats"
+        aria-label="Platform statistics"
+      >
+        <div className="admin-highlight-card">
+          <div className="admin-highlight-heading">
+            <span
+              className="admin-highlight-icon events-icon"
+              aria-hidden="true"
+            >
+              📅
+            </span>
+            <span>Total Events</span>
+          </div>
 
-    <strong>
-      {eventStatsError
-        ? '—'
-        : (eventStats?.total ?? '...')}
-    </strong>
+          <strong>
+            {eventStatsError
+              ? '—'
+              : (eventStats?.total ?? '...')}
+          </strong>
 
-    <small>All event records</small>
-  </div>
+          <small>All event records</small>
+        </div>
 
-  <div className="admin-highlight-card">
-    <div className="admin-highlight-heading">
-      <span className="admin-highlight-icon published-icon" aria-hidden="true">
-        ✓
-      </span>
-      <span>Published Events</span>
-    </div>
+        <div className="admin-highlight-card">
+          <div className="admin-highlight-heading">
+            <span
+              className="admin-highlight-icon published-icon"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+            <span>Published Events</span>
+          </div>
 
-    <strong>
-      {eventStatsError
-        ? '—'
-        : (eventStats?.published ?? '...')}
-    </strong>
+          <strong>
+            {eventStatsError
+              ? '—'
+              : (eventStats?.published ?? '...')}
+          </strong>
 
-    <small>Visible to the public</small>
-  </div>
+          <small>Visible to the public</small>
+        </div>
 
-  <div className="admin-highlight-card">
-    <div className="admin-highlight-heading">
-      <span className="admin-highlight-icon tickets-icon" aria-hidden="true">
-        🎟
-      </span>
-      <span>Tickets Sold</span>
-    </div>
+        <div className="admin-highlight-card">
+          <div className="admin-highlight-heading">
+            <span
+              className="admin-highlight-icon tickets-icon"
+              aria-hidden="true"
+            >
+              🎟
+            </span>
+            <span>Tickets Sold</span>
+          </div>
 
-    <strong>—</strong>
-    <small>Backend verification pending</small>
-  </div>
+          <strong>
+            {salesStatsError
+              ? '—'
+              : (salesStats?.ticketsSold ?? '...')}
+          </strong>
 
-  <div className="admin-highlight-card">
-    <div className="admin-highlight-heading">
-      <span className="admin-highlight-icon revenue-icon" aria-hidden="true">
-        ₨
-      </span>
-      <span>Demo Revenue</span>
-    </div>
+          <small>Successfully paid tickets</small>
+        </div>
 
-    <strong>—</strong>
-    <small>Verified bookings pending</small>
-  </div>
-</section>
+        <div className="admin-highlight-card">
+          <div className="admin-highlight-heading">
+            <span
+              className="admin-highlight-icon revenue-icon"
+              aria-hidden="true"
+            >
+              ₨
+            </span>
+            <span>Demo Revenue</span>
+          </div>
 
-      {/* Admin Ticket Verification */}
+          <strong>
+            {salesStatsError
+              ? '—'
+              : salesStats
+                ? `LKR ${Number(salesStats.demoRevenue).toLocaleString('en-LK')}`
+                : '...'}
+          </strong>
+
+          <small>Total successful demo payments</small>
+        </div>
+      </section>
+
+      {/* Manual Ticket Check-in */}
       {role === 'admin' && (
         <AdminTicketCheckIn />
       )}
+
+      {/* Platform overview */}
       <section className="admin-overview">
         <h2>Platform Overview</h2>
 
         <p>
-          Proposal statistics are loaded from Supabase.
-          Other statistics will be connected later.
+          Proposal statistics and paid booking totals
+          are loaded from the database.
         </p>
 
         <div className="admin-stats-grid">
@@ -417,6 +509,7 @@ function AdminDashboardPage() {
         </div>
       </section>
 
+      {/* Organizer proposals */}
       <section className="admin-management">
         <div className="admin-section-heading">
           <div>
@@ -449,9 +542,7 @@ function AdminDashboardPage() {
             <button
               key={item.value}
               type="button"
-              className={
-                filter === item.value ? 'active' : ''
-              }
+              className={filter === item.value ? 'active' : ''}
               onClick={() => setFilter(item.value)}
             >
               {item.label}
@@ -478,9 +569,7 @@ function AdminDashboardPage() {
         ) : !error && filteredProposals.length === 0 ? (
           <div className="admin-empty-state">
             <h3>No Proposals Found</h3>
-            <p>
-              No proposals match the selected status.
-            </p>
+            <p>No proposals match the selected status.</p>
           </div>
         ) : (
           <div className="admin-proposal-list">
@@ -496,7 +585,6 @@ function AdminDashboardPage() {
                         proposal.category_slug ||
                         'Event Proposal'}
                     </p>
-
                     <h3>{proposal.event_title}</h3>
                   </div>
 
@@ -649,6 +737,7 @@ function AdminDashboardPage() {
         )}
       </section>
 
+      {/* Other management tools */}
       <section className="admin-management">
         <h2>Other Management Tools</h2>
         <p>
@@ -664,7 +753,6 @@ function AdminDashboardPage() {
             >
               <h3>{section.title}</h3>
               <p>{section.description}</p>
-
               <span className="admin-section-status">
                 Backend integration pending
               </span>
@@ -675,7 +763,6 @@ function AdminDashboardPage() {
 
       <section className="admin-notice">
         <h2>Admin Security</h2>
-
         <p>
           Only authorized administrators should be able
           to review proposals. Event publishing and

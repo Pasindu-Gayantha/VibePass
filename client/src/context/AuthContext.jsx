@@ -13,10 +13,12 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
+
   const [authLoading, setAuthLoading] = useState(true);
   const [profileLoading, setProfileLoading] = useState(false);
+  const [profileLoadedFor, setProfileLoadedFor] = useState(null);
 
-  // Check the current logged-in user
+  // Check logged-in user
   useEffect(() => {
     let active = true;
 
@@ -33,7 +35,10 @@ export function AuthProvider({ children }) {
         }
       } catch (error) {
         if (active) {
-          console.error('Authentication initialization failed:', error);
+          console.error(
+            'Authentication initialization failed:',
+            error
+          );
           setUser(null);
         }
       } finally {
@@ -47,12 +52,14 @@ export function AuthProvider({ children }) {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!active) return;
+    } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        if (!active) return;
 
-      setUser(session?.user ?? null);
-      setAuthLoading(false);
-    });
+        setUser(session?.user ?? null);
+        setAuthLoading(false);
+      }
+    );
 
     return () => {
       active = false;
@@ -60,19 +67,21 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  // Load profile details from Supabase
+  // Load profile and role
   useEffect(() => {
     let active = true;
 
     async function loadProfile() {
-      if (!user) {
+      if (!user?.id) {
         setProfile(null);
+        setProfileLoadedFor(null);
         setProfileLoading(false);
         return;
       }
 
       setProfile(null);
       setProfileLoading(true);
+      setProfileLoadedFor(null);
 
       try {
         const { data, error } = await supabase
@@ -84,7 +93,10 @@ export function AuthProvider({ children }) {
         if (!active) return;
 
         if (error) {
-          console.error('Profile loading failed:', error.message);
+          console.error(
+            'Profile loading failed:',
+            error.message
+          );
           setProfile(null);
         } else {
           setProfile(data);
@@ -96,6 +108,7 @@ export function AuthProvider({ children }) {
         }
       } finally {
         if (active) {
+          setProfileLoadedFor(user.id);
           setProfileLoading(false);
         }
       }
@@ -108,7 +121,17 @@ export function AuthProvider({ children }) {
     };
   }, [user?.id]);
 
-  // Login
+  // Wait for both authentication AND the matching user profile.
+  const loading =
+    authLoading ||
+    Boolean(
+      user?.id &&
+      (
+        profileLoading ||
+        profileLoadedFor !== user.id
+      )
+    );
+
   async function signIn(email, password) {
     return supabase.auth.signInWithPassword({
       email: email.trim().toLowerCase(),
@@ -116,7 +139,6 @@ export function AuthProvider({ children }) {
     });
   }
 
-  // Register attendee or organizer
   async function signUp(
     fullName,
     email,
@@ -125,7 +147,9 @@ export function AuthProvider({ children }) {
     phone = ''
   ) {
     const selectedType =
-      accountType === 'organizer' ? 'organizer' : 'attendee';
+      accountType === 'organizer'
+        ? 'organizer'
+        : 'attendee';
 
     return supabase.auth.signUp({
       email: email.trim().toLowerCase(),
@@ -140,7 +164,6 @@ export function AuthProvider({ children }) {
     });
   }
 
-  // Logout
   async function signOut() {
     return supabase.auth.signOut();
   }
@@ -148,8 +171,8 @@ export function AuthProvider({ children }) {
   const value = {
     user,
     profile,
-    role: profile?.role ?? null,
-    loading: authLoading || profileLoading,
+    role: loading ? null : (profile?.role ?? null),
+    loading,
     isAuthenticated: Boolean(user),
     signIn,
     signUp,
@@ -167,7 +190,9 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error('useAuth must be used inside AuthProvider');
+    throw new Error(
+      'useAuth must be used inside AuthProvider'
+    );
   }
 
   return context;

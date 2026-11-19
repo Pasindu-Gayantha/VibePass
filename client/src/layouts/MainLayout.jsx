@@ -5,13 +5,28 @@ import Footer from '../components/Footer';
 
 function MainLayout() {
   return (
-    <>
+    <div
+      style={{
+        minHeight: '100vh',
+        minHeight: '100dvh',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
       <Navbar />
-      <main>
+
+      <main
+        style={{
+          flex: '1 0 auto',
+          width: '100%',
+          minWidth: 0,
+        }}
+      >
         <Outlet />
       </main>
+
       <Footer />
-    </>
+    </div>
   );
 }
 

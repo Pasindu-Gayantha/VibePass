@@ -4,6 +4,7 @@ import { Routes, Route } from 'react-router-dom';
 import ProtectedRoute from '../components/ProtectedRoute';
 import BookingAccessRoute from '../components/BookingAccessRoute';
 import MainLayout from '../layouts/MainLayout';
+
 import AdminCreateEventPage from '../pages/AdminCreateEventPage';
 import AdminManageEventsPage from '../pages/AdminManageEventsPage';
 import AdminEditEventPage from '../pages/AdminEditEventPage';
@@ -29,6 +30,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
+
         {/* Public Pages */}
         <Route path="/" element={<HomePage />} />
         <Route path="/events" element={<EventsPage />} />
@@ -42,7 +44,7 @@ function AppRoutes() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/offers" element={<OffersPage />} />
 
-        {/* Profile - All Logged-in Roles */}
+        {/* All logged-in users */}
         <Route element={<ProtectedRoute />}>
           <Route
             path="/profile"
@@ -50,10 +52,15 @@ function AppRoutes() {
           />
         </Route>
 
-        {/* Booking Access Check */}
+        {/* Attendee booking pages */}
         <Route element={<BookingAccessRoute />}>
-          {/* Login Required and Attendee Only */}
-          <Route element={<ProtectedRoute allowedRoles={['attendee']} />}>
+          <Route
+            element={
+              <ProtectedRoute
+                allowedRoles={['attendee']}
+              />
+            }
+          >
             <Route
               path="/events/:eventId/book"
               element={<BookingPage />}
@@ -81,7 +88,7 @@ function AppRoutes() {
           </Route>
         </Route>
 
-        {/* Organizer Only */}
+        {/* Organizer only */}
         <Route
           element={
             <ProtectedRoute
@@ -100,7 +107,7 @@ function AppRoutes() {
           />
         </Route>
 
-        {/* Admin Only */}
+        {/* Admin only */}
         <Route
           element={
             <ProtectedRoute
@@ -109,26 +116,25 @@ function AppRoutes() {
           }
         >
           <Route
-            path="/admin/events/:eventId/edit"
-            element={<AdminEditEventPage />}
-          />
-          
-          <Route
             path="/admin/dashboard"
             element={<AdminDashboardPage />}
           />
 
-           {/* Manage Events Page */}
-           <Route
-             path="/admin/events"
-              element={<AdminManageEventsPage />}
-            />
-        </Route>
+          <Route
+            path="/admin/events"
+            element={<AdminManageEventsPage />}
+          />
 
-        <Route
+          <Route
             path="/admin/events/new"
             element={<AdminCreateEventPage />}
-        />
+          />
+
+          <Route
+            path="/admin/events/:eventId/edit"
+            element={<AdminEditEventPage />}
+          />
+        </Route>
 
         {/* Not Found */}
         <Route
