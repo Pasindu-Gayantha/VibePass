@@ -1,9 +1,12 @@
-import { getAttendeeTickets, checkInTicket } from '../services/ticketService.js';
+
+import {
+  getAttendeeTickets,
+  checkInTicket,
+} from '../services/ticketService.js';
 
 export async function handleGetMyTickets(req, res, next) {
   try {
-    const callerUserId = req.user.id;
-    const tickets = await getAttendeeTickets(callerUserId);
+    const tickets = await getAttendeeTickets(req.user.id);
 
     return res.status(200).json({
       success: true,
@@ -16,11 +19,15 @@ export async function handleGetMyTickets(req, res, next) {
 
 export async function handleCheckInTicket(req, res, next) {
   try {
-    const { ticket_hash } = req.body;
-    const callerRole = req.profile?.role || 'admin';
-    const callerUserId = req.user.id;
+    const ticketHash = req.body?.ticket_hash;
+    const callerRole = req.profile?.role;
+    const callerUserId = req.user?.id;
 
-    const result = await checkInTicket(ticket_hash, callerRole, callerUserId);
+    const result = await checkInTicket(
+      ticketHash,
+      callerRole,
+      callerUserId
+    );
 
     return res.status(200).json(result);
   } catch (err) {

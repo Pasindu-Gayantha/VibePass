@@ -200,10 +200,19 @@ function MyTicketsPage() {
         190,
         { align: 'center' }
       );
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8);
 
+      pdf.text(
+        `Ticket Reference: ${ticket.ticket_hash}`,
+        pageWidth / 2,
+        198,
+        { align: 'center' }
+      );
       pdf.setTextColor(155, 140, 172);
       pdf.text(
-        'VibePass - University Project Demo',
+        'VibePass - Uni WAD Project',
         pageWidth / 2,
         205,
         { align: 'center' }

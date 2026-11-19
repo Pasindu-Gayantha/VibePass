@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../services/supabaseClient';
 import './AdminDashboardPage.css';
+import AdminTicketCheckIn from '../components/AdminTicketCheckIn';
 
 const adminSections = [
   {
@@ -369,10 +370,10 @@ function AdminDashboardPage() {
   </div>
 </section>
 
-
-
-
-
+      {/* Admin Ticket Verification */}
+      {role === 'admin' && (
+        <AdminTicketCheckIn />
+      )}
       <section className="admin-overview">
         <h2>Platform Overview</h2>
 
