@@ -30,6 +30,10 @@ export async function createOrder({
     throw error;
   }
 
+  // Legacy frontend callers may not send an idempotency key yet.
+  // A caller-provided stable key is still required for reliable retry deduplication.
+  const effectiveIdempotencyKey = idempotencyKey?.trim() || crypto.randomUUID();
+
   // Execute atomic transactional database reservation via approved RPC
   const { data: rpcData, error: rpcError } = await adminClient.rpc(
     'reserve_vibepass_order',
@@ -42,7 +46,7 @@ export async function createOrder({
       p_customer_phone: customerPhone,
       p_payment_method: paymentMethod,
       p_promo_code: promoCode || null,
-      p_idempotency_key: idempotencyKey || null,
+      p_idempotency_key: effectiveIdempotencyKey,
     }
   );
 
@@ -186,4 +190,32 @@ export async function getUserOrders(callerUserId) {
 
   if (error) throw error;
   return data || [];
+}
+
+
+// Release a pending order through a single database transaction.
+// The trusted RPC verifies ownership and restores stock at most once.
+export async function cancelPendingOrder({ orderId, callerUserId }) {
+  if (!callerUserId) {
+    const error = new Error('Authentication required.');
+    error.statusCode = 401;
+    throw error;
+  }
+  if (!adminClient) {
+    const error = new Error('Database service unavailable.');
+    error.statusCode = 503;
+    throw error;
+  }
+  const { data, error: rpcError } = await adminClient.rpc(
+    'release_vibepass_pending_order',
+    { p_order_id: orderId, p_actor_user_id: callerUserId, p_expiry_only: false },
+  );
+  if (rpcError) {
+    const error = new Error(rpcError.message || 'Unable to cancel pending order.');
+    error.statusCode = rpcError.code === '42501' ? 403
+      : rpcError.code === '42883' ? 503
+      : rpcError.code === 'P0001' ? 400 : 500;
+    throw error;
+  }
+  return data;
 }

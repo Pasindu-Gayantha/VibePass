@@ -1,6 +1,7 @@
 import { createOrderSchema } from '../validators/orderSchema.js';
 import {
   createOrder,
+  cancelPendingOrder,
   getOrderById,
   getUserOrders,
 } from '../services/bookingService.js';
@@ -57,6 +58,21 @@ export async function handleGetMyOrders(req, res, next) {
       success: true,
       data: orders,
     });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+
+export async function handleCancelPendingOrder(req, res, next) {
+  try {
+    const { id } = req.params;
+    // Safe UUID validation; do not send arbitrary strings to the RPC.
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      return res.status(400).json({ success: false, message: 'Invalid order ID.' });
+    }
+    const data = await cancelPendingOrder({ orderId: id, callerUserId: req.user.id });
+    return res.status(200).json({ success: true, data });
   } catch (err) {
     return next(err);
   }
