@@ -9,6 +9,7 @@ import './OrganizerDashboardPage.css';
 
 const categoryNames = {
   'live-concerts': 'Live Concerts',
+  concerts: 'Concerts',
   'edm-festivals': 'EDM Festivals',
   'acoustic-nights': 'Acoustic Nights',
   'dj-nightlife': 'DJ & Nightlife',
@@ -88,6 +89,7 @@ function OrganizerDashboardPage() {
   const { user, role, loading: authLoading } = useAuth();
 
   const [proposals, setProposals] = useState([]);
+  const [eventStatuses, setEventStatuses] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
@@ -101,6 +103,7 @@ function OrganizerDashboardPage() {
       if (!user?.id || role !== 'organizer') {
         if (active) {
           setProposals([]);
+          setEventStatuses({});
           setLoading(false);
         }
         return;
@@ -110,6 +113,7 @@ function OrganizerDashboardPage() {
       setError('');
 
       try {
+        // Load only proposals belonging to this organizer.
         const { data, error: fetchError } =
           await supabase
             .from('organizer_inquiries')
@@ -139,16 +143,61 @@ function OrganizerDashboardPage() {
           throw fetchError;
         }
 
+        const records = data || [];
+
+        // Collect linked event IDs for approved proposals.
+        const linkedEventIds = [
+          ...new Set(
+            records
+              .filter(
+                (proposal) =>
+                  proposal.status === 'approved' &&
+                  proposal.linked_event_id
+              )
+              .map(
+                (proposal) => proposal.linked_event_id
+              )
+          ),
+        ];
+
+        const statuses = {};
+
+        // Look up the actual event publishing status.
+        // RLS may hide private Draft events from organizers.
+        // In that case, never assume the event is published.
+        if (linkedEventIds.length > 0) {
+          const {
+            data: linkedEvents,
+            error: eventError,
+          } = await supabase
+            .from('events')
+            .select('id, status')
+            .in('id', linkedEventIds);
+
+          if (eventError) {
+            console.warn(
+              'Linked event statuses unavailable:',
+              eventError.message
+            );
+          } else {
+            for (const event of linkedEvents || []) {
+              statuses[event.id] = event.status;
+            }
+          }
+        }
+
         if (active) {
-          setProposals(data || []);
+          setProposals(records);
+          setEventStatuses(statuses);
         }
       } catch (err) {
         if (active) {
           setError(
             err?.message ||
-            'Could not load your proposals.'
+              'Could not load your proposals.'
           );
           setProposals([]);
+          setEventStatuses({});
         }
       } finally {
         if (active) {
@@ -162,7 +211,12 @@ function OrganizerDashboardPage() {
     return () => {
       active = false;
     };
-  }, [user?.id, role, authLoading, refreshKey]);
+  }, [
+    user?.id,
+    role,
+    authLoading,
+    refreshKey,
+  ]);
 
   return (
     <section className="proposals-page">
@@ -224,8 +278,9 @@ function OrganizerDashboardPage() {
         </div>
 
         <p className="proposals-status-note">
-          Each proposal below displays its actual
-          status from the database.
+          Proposal approval and event publication
+          are separate steps. An approved proposal
+          may still be waiting for publication.
         </p>
       </div>
 
@@ -235,8 +290,8 @@ function OrganizerDashboardPage() {
           <h2>Your Event Proposals</h2>
 
           <p>
-            View your submitted event details
-            and review status.
+            View your submitted event details,
+            approval status and publishing progress.
           </p>
         </div>
 
@@ -244,7 +299,9 @@ function OrganizerDashboardPage() {
           type="button"
           className="proposals-refresh-button"
           onClick={() =>
-            setRefreshKey((previous) => previous + 1)
+            setRefreshKey(
+              (previous) => previous + 1
+            )
           }
           disabled={loading}
         >
@@ -254,7 +311,10 @@ function OrganizerDashboardPage() {
 
       {/* LOADING */}
       {loading && (
-        <div className="proposals-feedback" role="status">
+        <div
+          className="proposals-feedback"
+          role="status"
+        >
           Loading your proposals...
         </div>
       )}
@@ -265,14 +325,18 @@ function OrganizerDashboardPage() {
           className="proposals-error"
           role="alert"
         >
-          <strong>Could not load proposals</strong>
+          <strong>
+            Could not load proposals
+          </strong>
 
           <p>{error}</p>
 
           <button
             type="button"
             onClick={() =>
-              setRefreshKey((previous) => previous + 1)
+              setRefreshKey(
+                (previous) => previous + 1
+              )
             }
           >
             Try Again
@@ -281,195 +345,284 @@ function OrganizerDashboardPage() {
       )}
 
       {/* EMPTY STATE */}
-      {!loading && !error && proposals.length === 0 && (
-        <div className="proposals-empty">
-          <div
-            className="proposals-empty-icon"
-            aria-hidden="true"
-          >
-            📋
+      {!loading &&
+        !error &&
+        proposals.length === 0 && (
+          <div className="proposals-empty">
+            <div
+              className="proposals-empty-icon"
+              aria-hidden="true"
+            >
+              📋
+            </div>
+
+            <h2>No Proposals Yet</h2>
+
+            <p>
+              You have not submitted any
+              event proposals yet. Create
+              your first proposal to get started.
+            </p>
+
+            <Link
+              to="/organizer-inquiry"
+              className="proposals-form-button"
+            >
+              Create Your First Proposal
+            </Link>
           </div>
-
-          <h2>No Proposals Yet</h2>
-
-          <p>
-            You have not submitted any event proposals
-            yet. Create your first proposal to get
-            started.
-          </p>
-
-          <Link
-            to="/organizer-inquiry"
-            className="proposals-form-button"
-          >
-            Create Your First Proposal
-          </Link>
-        </div>
-      )}
+        )}
 
       {/* LIVE PROPOSAL CARDS */}
-      {!loading && !error && proposals.length > 0 && (
-        <>
-          <p className="proposals-count">
-            {proposals.length} proposal(s) found
-          </p>
+      {!loading &&
+        !error &&
+        proposals.length > 0 && (
+          <>
+            <p className="proposals-count">
+              {proposals.length} proposal(s) found
+            </p>
 
-          <div className="proposals-grid">
-            {proposals.map((proposal) => {
-              const status = getStatusDetails(
-                proposal.status
-              );
+            <div className="proposals-grid">
+              {proposals.map((proposal) => {
+                const status = getStatusDetails(
+                  proposal.status
+                );
 
-              return (
-                <article
-                  className="proposal-record-card"
-                  key={proposal.id}
-                >
-                  <div className="proposal-record-top">
-                    <div>
-                      <p className="proposal-record-category">
-                        {categoryNames[
-                          proposal.category_slug
-                        ] ||
-                          proposal.category_slug ||
-                          'Event Proposal'}
-                      </p>
+                const linkedEventId =
+                  proposal.linked_event_id;
 
-                      <h3>{proposal.event_title}</h3>
+                const linkedStatus = linkedEventId
+                  ? eventStatuses[linkedEventId]
+                  : null;
+
+                const isApproved =
+                  proposal.status === 'approved';
+
+                const isPublished =
+                  isApproved &&
+                  linkedStatus === 'published';
+
+                const isDraft =
+                  isApproved &&
+                  linkedStatus === 'draft';
+
+                return (
+                  <article
+                    className="proposal-record-card"
+                    key={proposal.id}
+                  >
+                    <div className="proposal-record-top">
+                      <div>
+                        <p className="proposal-record-category">
+                          {categoryNames[
+                            proposal.category_slug
+                          ] ||
+                            proposal.category_slug ||
+                            'Event Proposal'}
+                        </p>
+
+                        <h3>
+                          {proposal.event_title}
+                        </h3>
+                      </div>
+
+                      <span
+                        className={`proposal-record-status ${status.className}`}
+                      >
+                        {status.label}
+                      </span>
                     </div>
 
-                    <span
-                      className={`proposal-record-status ${status.className}`}
-                    >
-                      {status.label}
-                    </span>
-                  </div>
+                    <div className="proposal-record-details">
+                      <div>
+                        <span>Organizer</span>
 
-                  <div className="proposal-record-details">
-                    <div>
-                      <span>Organizer</span>
-                      <strong>
-                        {proposal.organizer_name}
-                      </strong>
+                        <strong>
+                          {proposal.organizer_name}
+                        </strong>
+                      </div>
+
+                      <div>
+                        <span>Event Date</span>
+
+                        <strong>
+                          {formatDate(
+                            proposal.proposed_date
+                          )}
+                        </strong>
+                      </div>
+
+                      <div>
+                        <span>Event Time</span>
+
+                        <strong>
+                          {proposal.proposed_time
+                            ? proposal.proposed_time.slice(
+                                0,
+                                5
+                              )
+                            : 'Not provided'}
+                        </strong>
+                      </div>
+
+                      <div>
+                        <span>Venue</span>
+
+                        <strong>
+                          {proposal.venue ||
+                            'Not provided'}
+                        </strong>
+                      </div>
+
+                      <div>
+                        <span>
+                          Expected Attendees
+                        </span>
+
+                        <strong>
+                          {proposal.expected_attendees ??
+                            'Not provided'}
+                        </strong>
+                      </div>
+
+                      <div>
+                        <span>
+                          Starting Ticket Price
+                        </span>
+
+                        <strong>
+                          {formatPrice(
+                            proposal.starting_price
+                          )}
+                        </strong>
+                      </div>
+
+                      <div>
+                        <span>Submitted On</span>
+
+                        <strong>
+                          {proposal.created_at
+                            ? new Date(
+                                proposal.created_at
+                              ).toLocaleDateString(
+                                'en-LK',
+                                {
+                                  timeZone:
+                                    'Asia/Colombo',
+                                  dateStyle:
+                                    'medium',
+                                }
+                              )
+                            : 'Not available'}
+                        </strong>
+                      </div>
                     </div>
 
-                    <div>
-                      <span>Event Date</span>
-                      <strong>
-                        {formatDate(
-                          proposal.proposed_date
-                        )}
-                      </strong>
-                    </div>
+                    {/* EVENT CONCEPT */}
+                    {proposal.message && (
+                      <div className="proposal-record-concept">
+                        <h4>
+                          Event Concept & Plan
+                        </h4>
 
-                    <div>
-                      <span>Event Time</span>
-                      <strong>
-                        {proposal.proposed_time
-                          ? proposal.proposed_time.slice(
-                              0,
-                              5
-                            )
-                          : 'Not provided'}
-                      </strong>
-                    </div>
-
-                    <div>
-                      <span>Venue</span>
-                      <strong>
-                        {proposal.venue ||
-                          'Not provided'}
-                      </strong>
-                    </div>
-
-                    <div>
-                      <span>Expected Attendees</span>
-                      <strong>
-                        {proposal.expected_attendees ??
-                          'Not provided'}
-                      </strong>
-                    </div>
-
-                    <div>
-                      <span>Starting Ticket Price</span>
-                      <strong>
-                        {formatPrice(
-                          proposal.starting_price
-                        )}
-                      </strong>
-                    </div>
-
-                    <div>
-                      <span>Submitted On</span>
-                      <strong>
-                        {proposal.created_at
-                          ? new Date(
-                              proposal.created_at
-                            ).toLocaleDateString(
-                              'en-LK',
-                              {
-                                timeZone:
-                                  'Asia/Colombo',
-                                dateStyle: 'medium',
-                              }
-                            )
-                          : 'Not available'}
-                      </strong>
-                    </div>
-                  </div>
-
-                  {proposal.message && (
-                    <div className="proposal-record-concept">
-                      <h4>Event Concept & Plan</h4>
-
-                      <p>{proposal.message}</p>
-                    </div>
-                  )}
-
-                  {proposal.additional_notes && (
-                    <div className="proposal-record-concept">
-                      <h4>Additional Notes</h4>
-
-                      <p>
-                        {proposal.additional_notes}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="proposal-record-footer">
-                    <p>
-                      Reference: {proposal.id}
-                    </p>
-
-                    {proposal.status === 'pending' && (
-                      <p className="proposal-awaiting">
-                        Awaiting Admin review
-                      </p>
+                        <p>
+                          {proposal.message}
+                        </p>
+                      </div>
                     )}
 
-                    {proposal.status === 'approved' &&
-                      proposal.linked_event_id && (
-                        <Link
-                          to={`/events/${proposal.linked_event_id}`}
-                          className="proposal-view-event"
-                        >
-                          View Published Event →
-                        </Link>
-                      )}
+                    {/* ADDITIONAL NOTES */}
+                    {proposal.additional_notes && (
+                      <div className="proposal-record-concept">
+                        <h4>
+                          Additional Notes
+                        </h4>
 
-                    {proposal.status === 'approved' &&
-                      !proposal.linked_event_id && (
+                        <p>
+                          {proposal.additional_notes}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* PROPOSAL FOOTER */}
+                    <div className="proposal-record-footer">
+                      <p>
+                        Reference: {proposal.id}
+                      </p>
+
+                      {proposal.status ===
+                        'pending' && (
                         <p className="proposal-awaiting">
-                          Approved. Publication pending.
+                          Awaiting Admin review
                         </p>
                       )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </>
-      )}
+
+                      {proposal.status ===
+                        'rejected' && (
+                        <p className="proposal-awaiting">
+                          Proposal rejected by Admin.
+                        </p>
+                      )}
+
+                      {/* APPROVED + PUBLISHED */}
+                      {isPublished && (
+                        <>
+                          <p className="proposal-awaiting">
+                            Event Published!
+                            Your event is now
+                            available to the public.
+                          </p>
+
+                          <Link
+                            to={`/events/${linkedEventId}`}
+                            className="proposal-view-event"
+                          >
+                            View Published Event →
+                          </Link>
+                        </>
+                      )}
+
+                      {/* APPROVED + DRAFT */}
+                      {isDraft && (
+                        <p className="proposal-awaiting">
+                          Draft Event Created.
+                          The Admin team is reviewing
+                          event details and ticket
+                          configuration before
+                          publishing.
+                        </p>
+                      )}
+
+                      {/* APPROVED + LINKED,
+                          BUT STATUS NOT VISIBLE */}
+                      {isApproved &&
+                        linkedEventId &&
+                        !isPublished &&
+                        !isDraft && (
+                          <p className="proposal-awaiting">
+                            Event linked successfully.
+                            Publication status is
+                            not currently available.
+                            Please check again later.
+                          </p>
+                        )}
+
+                      {/* OLD APPROVED PROPOSAL
+                          WITHOUT LINKED EVENT */}
+                      {isApproved &&
+                        !linkedEventId && (
+                          <p className="proposal-awaiting">
+                            Approved.
+                            Event publication pending.
+                          </p>
+                        )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        )}
     </section>
   );
 }

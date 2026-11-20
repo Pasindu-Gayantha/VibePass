@@ -1,6 +1,6 @@
 
 import { Link } from 'react-router-dom';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../services/supabaseClient';
 import { apiRequest } from '../services/apiClient';
@@ -24,6 +24,7 @@ const adminSections = [
 
 const categoryNames = {
   'live-concerts': 'Live Concerts',
+  'concerts': 'Concerts',
   'edm-festivals': 'EDM Festivals',
   'acoustic-nights': 'Acoustic Nights',
   'dj-nightlife': 'DJ & Nightlife',
@@ -31,7 +32,9 @@ const categoryNames = {
 
 function formatDate(value) {
   if (!value) return 'Not provided';
+
   const date = new Date(`${value}T12:00:00`);
+
   if (Number.isNaN(date.getTime())) return value;
 
   return date.toLocaleDateString('en-LK', {
@@ -43,8 +46,12 @@ function formatDate(value) {
 
 function formatSubmitted(value) {
   if (!value) return 'Not available';
+
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Not available';
+
+  if (Number.isNaN(date.getTime())) {
+    return 'Not available';
+  }
 
   return date.toLocaleString('en-LK', {
     timeZone: 'Asia/Colombo',
@@ -59,6 +66,7 @@ function formatPrice(value) {
   }
 
   const price = Number(value);
+
   return Number.isFinite(price)
     ? `LKR ${price.toLocaleString('en-LK')}`
     : 'Not provided';
@@ -68,6 +76,7 @@ function statusLabel(status) {
   if (status === 'pending') return 'Pending Review';
   if (status === 'approved') return 'Approved';
   if (status === 'rejected') return 'Rejected';
+
   return 'Unknown Status';
 }
 
@@ -78,8 +87,11 @@ function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+
   const [filter, setFilter] = useState('pending');
   const [processingId, setProcessingId] = useState('');
+  const processingRef = useRef(false);
+
   const [refreshKey, setRefreshKey] = useState(0);
   const [lightTheme, setLightTheme] = useState(false);
 
@@ -89,9 +101,13 @@ function AdminDashboardPage() {
   const [salesStats, setSalesStats] = useState(null);
   const [salesStatsError, setSalesStatsError] = useState(false);
 
+  // --------------------------------------------------
   // Event statistics
+  // --------------------------------------------------
   useEffect(() => {
-    if (authLoading || role !== 'admin' || !user?.id) return;
+    if (authLoading || role !== 'admin' || !user?.id) {
+      return;
+    }
 
     let active = true;
 
@@ -124,14 +140,19 @@ function AdminDashboardPage() {
     }
 
     fetchEventStats();
+
     return () => {
       active = false;
     };
   }, [authLoading, role, user?.id, refreshKey]);
 
+  // --------------------------------------------------
   // Tickets Sold and Demo Revenue
+  // --------------------------------------------------
   useEffect(() => {
-    if (authLoading || role !== 'admin' || !user?.id) return;
+    if (authLoading || role !== 'admin' || !user?.id) {
+      return;
+    }
 
     let active = true;
 
@@ -162,7 +183,9 @@ function AdminDashboardPage() {
         if (!active) return;
 
         if (!response?.success || !response?.data) {
-          throw new Error('Unable to load sales statistics.');
+          throw new Error(
+            'Unable to load sales statistics.'
+          );
         }
 
         setSalesStats(response.data);
@@ -170,6 +193,7 @@ function AdminDashboardPage() {
         if (!active) return;
 
         console.error('Admin sales statistics:', err);
+
         setSalesStatsError(true);
         setSalesStats(null);
       }
@@ -182,7 +206,9 @@ function AdminDashboardPage() {
     };
   }, [authLoading, role, user?.id, refreshKey]);
 
+  // --------------------------------------------------
   // Load organizer proposals
+  // --------------------------------------------------
   const loadProposals = useCallback(async () => {
     if (authLoading) return;
 
@@ -219,12 +245,18 @@ function AdminDashboardPage() {
           reviewed_at,
           linked_event_id
         `)
-        .order('created_at', { ascending: false });
+        .order('created_at', {
+          ascending: false,
+        });
 
       if (fetchError) throw fetchError;
+
       setProposals(data || []);
     } catch (err) {
-      setError(err?.message || 'Could not load event proposals.');
+      setError(
+        err?.message || 'Could not load event proposals.'
+      );
+
       setProposals([]);
     } finally {
       setLoading(false);
@@ -235,6 +267,9 @@ function AdminDashboardPage() {
     loadProposals();
   }, [loadProposals, refreshKey]);
 
+  // --------------------------------------------------
+  // Proposal statistics
+  // --------------------------------------------------
   const pendingCount = proposals.filter(
     (item) => item.status === 'pending'
   ).length;
@@ -250,88 +285,167 @@ function AdminDashboardPage() {
   const filteredProposals =
     filter === 'all'
       ? proposals
-      : proposals.filter((item) => item.status === filter);
+      : proposals.filter(
+          (item) => item.status === filter
+        );
 
+  // --------------------------------------------------
+  // Approve / Reject organizer proposals
+  // --------------------------------------------------
   async function handleReview(proposal, decision) {
-    if (processingId || role !== 'admin' || !user?.id) return;
+    if (
+      processingRef.current ||
+      processingId ||
+      role !== 'admin' ||
+      !user?.id
+    ) {
+      return;
+    }
 
     if (proposal.status !== 'pending') {
       setError('This proposal is no longer pending.');
       return;
     }
 
-    if (!['approved', 'rejected'].includes(decision)) return;
+    if (!['approved', 'rejected'].includes(decision)) {
+      return;
+    }
 
-    const action = decision === 'approved'
-      ? 'approve'
-      : 'reject';
+    const isApproving = decision === 'approved';
 
     const confirmed = window.confirm(
-      `Are you sure you want to ${action} "${proposal.event_title}"?`
+      isApproving
+        ? `Approve "${proposal.event_title}"?\n\nA Draft Event and provisional General ticket tier will be created automatically.\n\nPlease review the event before publishing.`
+        : `Are you sure you want to reject "${proposal.event_title}"?`
     );
 
     if (!confirmed) return;
 
+    processingRef.current = true;
     setProcessingId(proposal.id);
     setError('');
     setMessage('');
 
     try {
-      const { data, error: updateError } = await supabase
-        .from('organizer_inquiries')
-        .update({
-          status: decision,
-          reviewed_by: user.id,
+      let updatedProposal;
+
+      if (isApproving) {
+        // Secure Supabase RPC:
+        // - Locks and validates the pending proposal
+        // - Creates an Event with Draft status
+        // - Creates provisional General tickets
+        // - Approves the proposal
+        // - Saves linked_event_id
+        //
+        // All database changes are one transaction.
+
+        const {
+          data: createdEventId,
+          error: approvalError,
+        } = await supabase.rpc(
+          'admin_approve_organizer_proposal',
+          {
+            p_proposal_id: proposal.id,
+          }
+        );
+
+        if (approvalError) {
+          throw approvalError;
+        }
+
+        if (!createdEventId) {
+          throw new Error(
+            'Approval did not return a valid Event ID. Please refresh before retrying.'
+          );
+        }
+
+        updatedProposal = {
+          ...proposal,
+          status: 'approved',
+          linked_event_id: createdEventId,
           reviewed_at: new Date().toISOString(),
-        })
-        .eq('id', proposal.id)
-        .eq('status', 'pending')
-        .select('id, status, reviewed_at')
-        .maybeSingle();
+        };
 
-      if (updateError) throw updateError;
+        setMessage(
+          `"${proposal.event_title}" approved successfully! A Draft Event was created. Open Manage Events to review the details before publishing.`
+        );
+      } else {
+        // Existing Reject workflow is preserved.
 
-      if (!data) {
-        throw new Error(
-          'This proposal could not be updated. It may have already been reviewed.'
+        const {
+          data,
+          error: rejectError,
+        } = await supabase
+          .from('organizer_inquiries')
+          .update({
+            status: 'rejected',
+            reviewed_by: user.id,
+            reviewed_at: new Date().toISOString(),
+          })
+          .eq('id', proposal.id)
+          .eq('status', 'pending')
+          .select(
+            'id, status, reviewed_at, linked_event_id'
+          )
+          .maybeSingle();
+
+        if (rejectError) {
+          throw rejectError;
+        }
+
+        if (!data) {
+          throw new Error(
+            'This proposal could not be updated. It may have already been reviewed.'
+          );
+        }
+
+        updatedProposal = {
+          ...proposal,
+          ...data,
+        };
+
+        setMessage(
+          `"${proposal.event_title}" rejected successfully.`
         );
       }
 
+      // Update the current proposal list immediately.
       setProposals((previous) =>
         previous.map((item) =>
-          item.id === data.id
-            ? {
-                ...item,
-                status: data.status,
-                reviewed_at: data.reviewed_at,
-              }
+          item.id === proposal.id
+            ? updatedProposal
             : item
         )
       );
 
-      setMessage(
-        decision === 'approved'
-          ? `"${proposal.event_title}" approved. Event publishing is still pending.`
-          : `"${proposal.event_title}" rejected successfully.`
-      );
+      // Refresh proposal counts and event statistics.
+      setRefreshKey((previous) => previous + 1);
     } catch (err) {
       console.error('Admin review failed:', {
         code: err?.code,
         message: err?.message,
         details: err?.details,
+        hint: err?.hint,
       });
 
       setError(
-        err?.message || 'Could not update proposal status.'
+        err?.message ||
+          'Could not update proposal status.'
       );
     } finally {
+      processingRef.current = false;
       setProcessingId('');
     }
   }
 
+  // --------------------------------------------------
+  // Page UI
+  // --------------------------------------------------
   return (
     <section
-      className={`admin-page ${lightTheme ? 'admin-light-mode' : ''}`}
+      className={`admin-page ${
+        lightTheme ? 'admin-light-mode' : ''
+      }`}
     >
       <header className="admin-page-header">
         <p className="admin-page-label">
@@ -350,9 +464,13 @@ function AdminDashboardPage() {
             type="button"
             className="admin-theme-toggle"
             aria-pressed={lightTheme}
-            onClick={() => setLightTheme((value) => !value)}
+            onClick={() =>
+              setLightTheme((value) => !value)
+            }
           >
-            {lightTheme ? 'Dark Theme 🌙' : 'Light Theme ☀️'}
+            {lightTheme
+              ? 'Dark Theme 🌙'
+              : 'Light Theme ☀️'}
           </button>
 
           <Link
@@ -385,6 +503,7 @@ function AdminDashboardPage() {
             >
               📅
             </span>
+
             <span>Total Events</span>
           </div>
 
@@ -405,6 +524,7 @@ function AdminDashboardPage() {
             >
               ✓
             </span>
+
             <span>Published Events</span>
           </div>
 
@@ -425,6 +545,7 @@ function AdminDashboardPage() {
             >
               🎟
             </span>
+
             <span>Tickets Sold</span>
           </div>
 
@@ -445,6 +566,7 @@ function AdminDashboardPage() {
             >
               ₨
             </span>
+
             <span>Demo Revenue</span>
           </div>
 
@@ -452,7 +574,9 @@ function AdminDashboardPage() {
             {salesStatsError
               ? '—'
               : salesStats
-                ? `LKR ${Number(salesStats.demoRevenue).toLocaleString('en-LK')}`
+                ? `LKR ${Number(
+                    salesStats.demoRevenue
+                  ).toLocaleString('en-LK')}`
                 : '...'}
           </strong>
 
@@ -477,33 +601,57 @@ function AdminDashboardPage() {
         <div className="admin-stats-grid">
           <div className="admin-stat-card">
             <span>Total Proposals</span>
+
             <strong>
-              {loading ? '...' : error ? '—' : proposals.length}
+              {loading
+                ? '...'
+                : error
+                  ? '—'
+                  : proposals.length}
             </strong>
+
             <small>Organizer submissions</small>
           </div>
 
           <div className="admin-stat-card">
             <span>Pending Proposals</span>
+
             <strong>
-              {loading ? '...' : error ? '—' : pendingCount}
+              {loading
+                ? '...'
+                : error
+                  ? '—'
+                  : pendingCount}
             </strong>
+
             <small>Awaiting review</small>
           </div>
 
           <div className="admin-stat-card">
             <span>Approved Proposals</span>
+
             <strong>
-              {loading ? '...' : error ? '—' : approvedCount}
+              {loading
+                ? '...'
+                : error
+                  ? '—'
+                  : approvedCount}
             </strong>
+
             <small>Not necessarily published</small>
           </div>
 
           <div className="admin-stat-card">
             <span>Rejected Proposals</span>
+
             <strong>
-              {loading ? '...' : error ? '—' : rejectedCount}
+              {loading
+                ? '...'
+                : error
+                  ? '—'
+                  : rejectedCount}
             </strong>
+
             <small>Reviewed proposals</small>
           </div>
         </div>
@@ -514,6 +662,7 @@ function AdminDashboardPage() {
         <div className="admin-section-heading">
           <div>
             <h2>Organizer Proposals</h2>
+
             <p>
               Review event details submitted by organizers.
             </p>
@@ -522,10 +671,14 @@ function AdminDashboardPage() {
           <button
             type="button"
             className="admin-refresh-button"
-            disabled={loading || Boolean(processingId)}
+            disabled={
+              loading || Boolean(processingId)
+            }
             onClick={() => {
               setMessage('');
-              setRefreshKey((value) => value + 1);
+              setRefreshKey(
+                (value) => value + 1
+              );
             }}
           >
             Refresh
@@ -534,16 +687,34 @@ function AdminDashboardPage() {
 
         <div className="admin-filter-bar">
           {[
-            { value: 'pending', label: 'Pending' },
-            { value: 'approved', label: 'Approved' },
-            { value: 'rejected', label: 'Rejected' },
-            { value: 'all', label: 'All Proposals' },
+            {
+              value: 'pending',
+              label: 'Pending',
+            },
+            {
+              value: 'approved',
+              label: 'Approved',
+            },
+            {
+              value: 'rejected',
+              label: 'Rejected',
+            },
+            {
+              value: 'all',
+              label: 'All Proposals',
+            },
           ].map((item) => (
             <button
               key={item.value}
               type="button"
-              className={filter === item.value ? 'active' : ''}
-              onClick={() => setFilter(item.value)}
+              className={
+                filter === item.value
+                  ? 'active'
+                  : ''
+              }
+              onClick={() =>
+                setFilter(item.value)
+              }
             >
               {item.label}
             </button>
@@ -551,188 +722,275 @@ function AdminDashboardPage() {
         </div>
 
         {message && (
-          <p className="admin-success-message" role="status">
+          <p
+            className="admin-success-message"
+            role="status"
+          >
             {message}
           </p>
         )}
 
         {error && (
-          <p className="admin-error-message" role="alert">
+          <p
+            className="admin-error-message"
+            role="alert"
+          >
             {error}
           </p>
         )}
 
         {loading ? (
-          <div className="admin-empty-state" role="status">
+          <div
+            className="admin-empty-state"
+            role="status"
+          >
             Loading proposals...
           </div>
-        ) : !error && filteredProposals.length === 0 ? (
+        ) : error ? null : filteredProposals.length === 0 ? (
           <div className="admin-empty-state">
             <h3>No Proposals Found</h3>
-            <p>No proposals match the selected status.</p>
+
+            <p>
+              No proposals match the selected status.
+            </p>
           </div>
         ) : (
           <div className="admin-proposal-list">
-            {filteredProposals.map((proposal) => (
-              <article
-                className="admin-proposal-card"
-                key={proposal.id}
-              >
-                <div className="admin-proposal-top">
-                  <div>
-                    <p className="admin-proposal-category">
-                      {categoryNames[proposal.category_slug] ||
-                        proposal.category_slug ||
-                        'Event Proposal'}
+            {filteredProposals.map(
+              (proposal) => (
+                <article
+                  className="admin-proposal-card"
+                  key={proposal.id}
+                >
+                  <div className="admin-proposal-top">
+                    <div>
+                      <p className="admin-proposal-category">
+                        {categoryNames[
+                          proposal.category_slug
+                        ] ||
+                          proposal.category_slug ||
+                          'Event Proposal'}
+                      </p>
+
+                      <h3>
+                        {proposal.event_title}
+                      </h3>
+                    </div>
+
+                    <span
+                      className={`admin-proposal-status status-${proposal.status}`}
+                    >
+                      {statusLabel(
+                        proposal.status
+                      )}
+                    </span>
+                  </div>
+
+                  <div className="admin-proposal-details">
+                    <div>
+                      <span>Organizer</span>
+
+                      <strong>
+                        {proposal.organizer_name}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Contact Email</span>
+
+                      <strong>
+                        {proposal.contact_email}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Contact Phone</span>
+
+                      <strong>
+                        {proposal.contact_phone ||
+                          'Not provided'}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Event Date</span>
+
+                      <strong>
+                        {formatDate(
+                          proposal.proposed_date
+                        )}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Event Time</span>
+
+                      <strong>
+                        {proposal.proposed_time?.slice(
+                          0,
+                          5
+                        ) || 'Not provided'}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Venue</span>
+
+                      <strong>
+                        {proposal.venue ||
+                          'Not provided'}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>
+                        Expected Attendees
+                      </span>
+
+                      <strong>
+                        {proposal.expected_attendees ??
+                          'Not provided'}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Starting Price</span>
+
+                      <strong>
+                        {formatPrice(
+                          proposal.starting_price
+                        )}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Submitted On</span>
+
+                      <strong>
+                        {formatSubmitted(
+                          proposal.created_at
+                        )}
+                      </strong>
+                    </div>
+                  </div>
+
+                  {proposal.message && (
+                    <div className="admin-proposal-text">
+                      <h4>
+                        Event Concept & Plan
+                      </h4>
+
+                      <p>{proposal.message}</p>
+                    </div>
+                  )}
+
+                  {proposal.additional_notes && (
+                    <div className="admin-proposal-text">
+                      <h4>
+                        Additional Notes
+                      </h4>
+
+                      <p>
+                        {proposal.additional_notes}
+                      </p>
+                    </div>
+                  )}
+
+                  {proposal.banner_url && (
+                    <div className="admin-proposal-text">
+                      <h4>
+                        Proposed Banner
+                      </h4>
+
+                      <a
+                        href={
+                          proposal.banner_url
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open Banner URL
+                      </a>
+                    </div>
+                  )}
+
+                  <p className="admin-proposal-reference">
+                    Proposal Reference:{' '}
+                    {proposal.id}
+                  </p>
+
+                  {/* Pending review actions */}
+                  {proposal.status === 'pending' && (
+                    <div className="admin-review-actions">
+                      <button
+                        type="button"
+                        className="admin-approve-button"
+                        disabled={
+                          Boolean(processingId)
+                        }
+                        onClick={() =>
+                          handleReview(
+                            proposal,
+                            'approved'
+                          )
+                        }
+                      >
+                        {processingId ===
+                        proposal.id
+                          ? 'Processing...'
+                          : 'Approve Proposal'}
+                      </button>
+
+                      <button
+                        type="button"
+                        className="admin-reject-button"
+                        disabled={
+                          Boolean(processingId)
+                        }
+                        onClick={() =>
+                          handleReview(
+                            proposal,
+                            'rejected'
+                          )
+                        }
+                      >
+                        {processingId ===
+                        proposal.id
+                          ? 'Processing...'
+                          : 'Reject Proposal'}
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Approved proposal */}
+                  {proposal.status === 'approved' && (
+                    <div className="admin-review-note">
+                      <p>
+                        {proposal.linked_event_id
+                          ? 'Approved. Draft Event created. Review the event details and ticket configuration before publishing.'
+                          : 'Approved. No linked event found. This may be an older approval.'}
+                      </p>
+
+                      {proposal.linked_event_id && (
+                        <Link
+                          to={`/admin/events/${proposal.linked_event_id}/edit`}
+                          className="admin-manage-event-button"
+                        >
+                          Edit Draft Event
+                        </Link>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Rejected proposal */}
+                  {proposal.status === 'rejected' && (
+                    <p className="admin-review-note">
+                      This proposal has been rejected.
                     </p>
-                    <h3>{proposal.event_title}</h3>
-                  </div>
-
-                  <span
-                    className={`admin-proposal-status status-${proposal.status}`}
-                  >
-                    {statusLabel(proposal.status)}
-                  </span>
-                </div>
-
-                <div className="admin-proposal-details">
-                  <div>
-                    <span>Organizer</span>
-                    <strong>{proposal.organizer_name}</strong>
-                  </div>
-
-                  <div>
-                    <span>Contact Email</span>
-                    <strong>{proposal.contact_email}</strong>
-                  </div>
-
-                  <div>
-                    <span>Contact Phone</span>
-                    <strong>
-                      {proposal.contact_phone || 'Not provided'}
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>Event Date</span>
-                    <strong>
-                      {formatDate(proposal.proposed_date)}
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>Event Time</span>
-                    <strong>
-                      {proposal.proposed_time?.slice(0, 5) ||
-                        'Not provided'}
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>Venue</span>
-                    <strong>
-                      {proposal.venue || 'Not provided'}
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>Expected Attendees</span>
-                    <strong>
-                      {proposal.expected_attendees ??
-                        'Not provided'}
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>Starting Price</span>
-                    <strong>
-                      {formatPrice(proposal.starting_price)}
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>Submitted On</span>
-                    <strong>
-                      {formatSubmitted(proposal.created_at)}
-                    </strong>
-                  </div>
-                </div>
-
-                {proposal.message && (
-                  <div className="admin-proposal-text">
-                    <h4>Event Concept & Plan</h4>
-                    <p>{proposal.message}</p>
-                  </div>
-                )}
-
-                {proposal.additional_notes && (
-                  <div className="admin-proposal-text">
-                    <h4>Additional Notes</h4>
-                    <p>{proposal.additional_notes}</p>
-                  </div>
-                )}
-
-                {proposal.banner_url && (
-                  <div className="admin-proposal-text">
-                    <h4>Proposed Banner</h4>
-                    <a
-                      href={proposal.banner_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open Banner URL
-                    </a>
-                  </div>
-                )}
-
-                <p className="admin-proposal-reference">
-                  Proposal Reference: {proposal.id}
-                </p>
-
-                {proposal.status === 'pending' && (
-                  <div className="admin-review-actions">
-                    <button
-                      type="button"
-                      className="admin-approve-button"
-                      disabled={Boolean(processingId)}
-                      onClick={() =>
-                        handleReview(proposal, 'approved')
-                      }
-                    >
-                      {processingId === proposal.id
-                        ? 'Processing...'
-                        : 'Approve Proposal'}
-                    </button>
-
-                    <button
-                      type="button"
-                      className="admin-reject-button"
-                      disabled={Boolean(processingId)}
-                      onClick={() =>
-                        handleReview(proposal, 'rejected')
-                      }
-                    >
-                      {processingId === proposal.id
-                        ? 'Processing...'
-                        : 'Reject Proposal'}
-                    </button>
-                  </div>
-                )}
-
-                {proposal.status === 'approved' && (
-                  <p className="admin-review-note">
-                    Approved. Event publication requires
-                    backend integration.
-                  </p>
-                )}
-
-                {proposal.status === 'rejected' && (
-                  <p className="admin-review-note">
-                    This proposal has been rejected.
-                  </p>
-                )}
-              </article>
-            ))}
+                  )}
+                </article>
+              )
+            )}
           </div>
         )}
       </section>
@@ -740,35 +998,48 @@ function AdminDashboardPage() {
       {/* Other management tools */}
       <section className="admin-management">
         <h2>Other Management Tools</h2>
+
         <p>
           The following features require additional
           secure backend integration.
         </p>
 
         <div className="admin-management-grid">
-          {adminSections.map((section) => (
-            <article
-              className="admin-management-card"
-              key={section.title}
-            >
-              <h3>{section.title}</h3>
-              <p>{section.description}</p>
-              <span className="admin-section-status">
-                Backend integration pending
-              </span>
-            </article>
-          ))}
+          {adminSections.map(
+            (section) => (
+              <article
+                className="admin-management-card"
+                key={section.title}
+              >
+                <h3>
+                  {section.title}
+                </h3>
+
+                <p>
+                  {section.description}
+                </p>
+
+                <span className="admin-section-status">
+                  Backend integration pending
+                </span>
+              </article>
+            )
+          )}
         </div>
       </section>
 
+      {/* Admin Security */}
       <section className="admin-notice">
         <h2>Admin Security</h2>
+
         <p>
-          Only authorized administrators should be able
-          to review proposals. Event publishing and
-          account role management require secure backend
-          verification. Proposal approval does not
-          automatically publish an event.
+          Only authorized administrators should
+          be able to review proposals. Event
+          publishing and account role management
+          require secure backend verification.
+          Proposal approval creates a private
+          Draft Event. Publishing requires a
+          separate Admin action.
         </p>
       </section>
     </section>

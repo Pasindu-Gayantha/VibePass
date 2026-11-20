@@ -726,3 +726,16 @@ section.admin-page.admin-light-mode
     gap: 9px;
   }
 }
+
+/* Match section headings with Manual Ticket Check-in */
+
+section.admin-page .admin-overview > h2,
+section.admin-page .admin-management > h2,
+section.admin-page .admin-section-heading h2,
+section.admin-page .admin-notice > h2 {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
