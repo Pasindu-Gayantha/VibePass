@@ -228,14 +228,16 @@ function HomePage() {
                 Event Date
               </label>
 
-              <input
+              <div className="home-date-wrapper">
+               <input
                 id="home-date"
                 type="date"
                 value={eventDate}
                 onChange={(e) =>
                   setEventDate(e.target.value)
                 }
-              />
+               />
+              </div>
             </div>
 
             <button
