@@ -1068,3 +1068,24 @@ body:has(.hero-section) .featured-events {
   outline: 2px solid #f19aca;
   outline-offset: 3px;
 }
+
+/* iPhone Safari - Event Date overflow fix */
+
+@media (max-width: 600px) {
+  .home-search-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-search-field {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .home-search-field input[type="date"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
