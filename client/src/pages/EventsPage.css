@@ -670,3 +670,97 @@ body:has(.all-events-page) .site-footer {
   outline: 2px solid #f19aca;
   outline-offset: 3px;
 }
+
+/* All Events - iPhone Safari Date Picker */
+
+.all-events-date-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.all-events-date-wrapper input[type="date"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.all-events-date-mobile-display {
+  display: none;
+}
+
+@media (max-width: 600px) {
+
+  .all-events-filters {
+    grid-template-columns: minmax(0, 1fr);
+    box-sizing: border-box;
+  }
+
+  .all-events-filter {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .all-events-filter select,
+  .all-events-filter input[type="text"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .all-events-date-wrapper {
+    width: 100%;
+    height: 44px;
+    overflow: hidden;
+    border: 1px solid #655175;
+    border-radius: 9px;
+    background: #2a2039;
+  }
+
+  .all-events-date-wrapper input[type="date"] {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0 12px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-sizing: border-box;
+    color-scheme: dark;
+    opacity: 0;
+    z-index: 2;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .all-events-date-mobile-display {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    pointer-events: none;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .all-events-date-wrapper:focus-within {
+    outline: 2px solid #e83e87;
+    outline-offset: 1px;
+  }
+}

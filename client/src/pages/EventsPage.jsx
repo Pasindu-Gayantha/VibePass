@@ -179,14 +179,24 @@ function EventsPage() {
               Event Date
             </label>
 
-            <input
+            <div className="all-events-date-wrapper">
+             <input
               id="events-date"
               type="date"
               value={selectedDate}
               onChange={(e) =>
                 updateFilter('date', e.target.value)
               }
-            />
+             />
+             <div
+              className="all-events-date-mobile-display"
+              aria-hidden="true"
+             >
+              {selectedDate
+                ? selectedDate.split("-").reverse().join("/")
+                : "Select date"}
+             </div>
+            </div>
           </div>
 
           <button
