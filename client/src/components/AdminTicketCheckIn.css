@@ -1,0 +1,83 @@
+
+/* Manual Ticket Check-in - Dark Theme */
+
+.admin-ticket-checkin {
+  background: #282136;
+  border: 1px solid #59456b;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 24px 0 32px;
+  color: #ffffff;
+}
+
+.admin-ticket-checkin h2 {
+  color: #ffffff;
+}
+
+.admin-ticket-checkin label {
+  color: #f5eefa;
+}
+
+.admin-ticket-checkin input {
+  background: #181321 !important;
+  color: #ffffff !important;
+  border: 1px solid #785e8c !important;
+}
+
+.admin-ticket-checkin input::placeholder {
+  color: #bba9c9;
+}
+
+/* Light Theme */
+
+.admin-light-mode .admin-ticket-checkin {
+  background: #ffffff;
+  border: 1px solid #e4d7ed;
+  color: #25172f;
+  box-shadow: 0 4px 18px rgba(67, 35, 86, 0.06);
+}
+
+.admin-light-mode .admin-ticket-checkin h2,
+.admin-light-mode .admin-ticket-checkin label {
+  color: #25172f;
+}
+
+.admin-light-mode .admin-ticket-checkin input {
+  background: #faf7fc !important;
+  color: #25172f !important;
+  border: 1px solid #d9c5e5 !important;
+}
+
+.admin-light-mode .admin-ticket-checkin input::placeholder {
+  color: #806d8e;
+}
+
+.admin-light-mode .admin-ticket-checkin p {
+  color: #665276 !important;
+}
+
+/* Feedback messages retain readable contrast */
+
+.admin-light-mode .admin-ticket-checkin [role="alert"] {
+  background: #fff0f3 !important;
+  color: #a21d46 !important;
+}
+
+.admin-light-mode .admin-ticket-checkin [role="status"] {
+  background: #edfff4 !important;
+  color: #16683b !important;
+}
+
+.admin-light-mode .admin-ticket-checkin [role="status"] h3 {
+  color: #16683b !important;
+}
+
+@media (max-width: 600px) {
+  .admin-ticket-checkin {
+    padding: 18px;
+    margin: 20px 0 28px;
+  }
+}
+.admin-light-mode .admin-ticket-checkin button[type="button"] {
+  color: #482a60 !important;
+}

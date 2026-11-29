@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="420" viewBox="0 0 400 420">
+  <rect width="400" height="420" fill="#eee7f7"/>
+  <circle cx="200" cy="165" r="64" fill="#d5c1eb"/>
+  <path d="M165 165 L190 190 L238 140" fill="none" stroke="#7542ad" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="295" font-family="Arial" font-size="25" font-weight="bold" text-anchor="middle" fill="#7542ad">VibePass</text>
+  <text x="200" y="325" font-family="Arial" font-size="15" text-anchor="middle" fill="#756a81">Event Preview</text>
+</svg>

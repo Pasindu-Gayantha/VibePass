@@ -1,0 +1,292 @@
+
+/* =========================================
+   VIBEPASS - PREMIUM MY TICKETS PAGE
+========================================= */
+
+/* Page Background */
+
+body:has(.my-tickets-page) {
+  background: #100e19;
+}
+
+body:has(.my-tickets-page) .site-footer {
+  margin-top: 0;
+  background: #100e19;
+}
+
+/* Main Container */
+
+section.my-tickets-page {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 75vh;
+  margin: 0 auto;
+  padding: 48px 24px 85px;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.my-tickets-header {
+  margin-bottom: 32px;
+}
+
+
+
+section.my-tickets-page .my-tickets-header h1 {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+  font-size: clamp(29px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+}
+
+section.my-tickets-page .my-tickets-header > p:last-child {
+  margin: 0;
+  color: #cbbfd8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   INFORMATION CARD
+========================================= */
+
+section.my-tickets-page .my-tickets-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-bottom: 22px;
+  padding: 24px;
+
+  background: #282136;
+  border: 1px solid #514064;
+  border-radius: 15px;
+}
+
+.my-tickets-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+
+  background: #412b55;
+  border: 1px solid #78548c;
+  border-radius: 13px;
+
+  font-size: 24px;
+}
+
+section.my-tickets-page .my-tickets-info h2 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+section.my-tickets-page .my-tickets-info p {
+  margin: 0;
+  color: #cbbfd8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   EMPTY TICKETS CARD
+========================================= */
+
+section.my-tickets-page .my-tickets-empty {
+  margin-bottom: 22px;
+  padding: 55px 25px;
+
+  background: #282136;
+  border: 1px solid #514064;
+  border-radius: 16px;
+
+  text-align: center;
+}
+
+section.my-tickets-page .my-tickets-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 23px;
+
+  background: #412b55;
+  border: 1px solid #78548c;
+  border-radius: 50%;
+
+  font-size: 35px;
+}
+
+section.my-tickets-page .my-tickets-empty h2 {
+  margin: 0 0 13px;
+  color: #ffffff;
+  font-size: clamp(20px, 3vw, 25px);
+  font-weight: 800;
+}
+
+section.my-tickets-page .my-tickets-empty p {
+  max-width: 560px;
+  margin: 0 auto;
+
+  color: #cbbfd8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   EXPLORE EVENTS BUTTON
+========================================= */
+
+section.my-tickets-page .my-tickets-explore-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  min-height: 46px;
+  margin-top: 25px;
+  padding: 12px 22px;
+
+  background: linear-gradient(
+    110deg,
+    #e83e87,
+    #9c38c6
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+section.my-tickets-page
+.my-tickets-explore-button:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(232, 62, 135, 0.24);
+}
+
+/* =========================================
+   BOOKING HISTORY BUTTON
+========================================= */
+
+section.my-tickets-page .my-tickets-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+section.my-tickets-page .my-tickets-history-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 11px 19px;
+
+  background: rgba(142, 76, 180, 0.14);
+  border: 1px solid #78548c;
+  border-radius: 10px;
+
+  color: #e5b0ef;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+section.my-tickets-page
+.my-tickets-history-button:hover {
+  background: #50315f;
+  color: #ffffff;
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+section.my-tickets-page a:focus-visible {
+  outline: 2px solid #f19aca;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  section.my-tickets-page {
+    padding: 30px 16px 55px;
+  }
+
+  section.my-tickets-page .my-tickets-info {
+    align-items: flex-start;
+    gap: 13px;
+    padding: 19px;
+  }
+
+  .my-tickets-info-icon {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+  }
+
+  section.my-tickets-page .my-tickets-info h2 {
+    font-size: 17px;
+  }
+
+  section.my-tickets-page .my-tickets-empty {
+    padding: 43px 20px;
+  }
+
+  section.my-tickets-page .my-tickets-empty p {
+    font-size: 13px;
+  }
+
+  section.my-tickets-page .my-tickets-actions {
+    justify-content: stretch;
+  }
+
+  section.my-tickets-page .my-tickets-history-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.my-tickets-page
+  .my-tickets-explore-button,
+  section.my-tickets-page
+  .my-tickets-history-button {
+    transition: none;
+  }
+
+  section.my-tickets-page
+  .my-tickets-explore-button:hover {
+    transform: none;
+  }
+}

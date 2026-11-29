@@ -1,0 +1,521 @@
+
+/* VibePass - Organizer Dashboard */
+
+body:has(.proposals-page) {
+  background: #100e19;
+}
+
+body:has(.proposals-page) .site-footer {
+  background: #100e19;
+  margin-top: 0;
+}
+
+section.proposals-page {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 75vh;
+  margin: 0 auto;
+  padding: 48px 24px 85px;
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+section.proposals-page .proposals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+section.proposals-page .proposals-label {
+  margin: 0 0 12px;
+  color: #c084fc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+section.proposals-page .proposals-header h1 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+section.proposals-page .proposals-header p,
+section.proposals-page .proposals-info p,
+section.proposals-page .proposals-empty p {
+  color: #cbbfd8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+section.proposals-page .proposals-header p {
+  max-width: 510px;
+  margin-top: 0;
+}
+
+section.proposals-page .proposals-new-button,
+section.proposals-page .proposals-form-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #e83e87, #9c38c6);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section.proposals-page .proposals-new-button:hover,
+section.proposals-page .proposals-form-button:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(232, 62, 135, 0.24);
+}
+
+/* Cards */
+
+section.proposals-page .proposals-info,
+section.proposals-page .proposals-empty {
+  margin-bottom: 23px;
+  padding: 28px;
+  background: #282136;
+  border: 1px solid #514064;
+  border-radius: 16px;
+}
+
+section.proposals-page .proposals-info-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+section.proposals-page .proposals-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 52px;
+  height: 52px;
+  background: #412b55;
+  border: 1px solid #78548c;
+  border-radius: 13px;
+  color: #f19aca;
+  font-size: 29px;
+}
+
+section.proposals-page .proposals-info h2,
+section.proposals-page .proposals-empty h2 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+section.proposals-page .proposals-info p,
+section.proposals-page .proposals-empty p {
+  margin: 0;
+}
+
+/* Status Labels */
+
+section.proposals-page .proposal-status-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 23px;
+}
+
+section.proposals-page .proposal-status-list span {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+section.proposals-page .proposal-pending {
+  color: #ffd48b;
+  background: rgba(255, 180, 70, 0.12);
+  border: 1px solid rgba(255, 180, 70, 0.35);
+}
+
+section.proposals-page .proposal-approved {
+  color: #9debc5;
+  background: rgba(39, 190, 125, 0.12);
+  border: 1px solid rgba(39, 190, 125, 0.35);
+}
+
+section.proposals-page .proposal-rejected {
+  color: #ffafbb;
+  background: rgba(235, 75, 105, 0.12);
+  border: 1px solid rgba(235, 75, 105, 0.35);
+}
+
+section.proposals-page .proposals-status-note {
+  margin-top: 18px !important;
+  font-size: 12px !important;
+  color: #aa9ab9 !important;
+}
+
+/* Empty State */
+
+section.proposals-page .proposals-empty {
+  padding: 55px 25px;
+  text-align: center;
+}
+
+section.proposals-page .proposals-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
+  background: #412b55;
+  border: 1px solid #78548c;
+  border-radius: 50%;
+  font-size: 33px;
+}
+
+section.proposals-page .proposals-empty p {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+section.proposals-page .proposals-form-button {
+  margin-top: 25px;
+}
+
+/* Accessibility */
+
+section.proposals-page a:focus-visible {
+  outline: 2px solid #f19aca;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  section.proposals-page {
+    padding: 30px 16px 55px;
+  }
+
+  section.proposals-page .proposals-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  section.proposals-page .proposals-new-button {
+    width: 100%;
+  }
+
+  section.proposals-page .proposals-info,
+  section.proposals-page .proposals-empty {
+    padding: 23px 19px;
+  }
+
+  section.proposals-page .proposals-info-title {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  section.proposals-page .proposals-info-icon {
+    flex-basis: 44px;
+    height: 44px;
+  }
+
+  section.proposals-page .proposals-empty {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.proposals-page .proposals-new-button,
+  section.proposals-page .proposals-form-button {
+    transition: none;
+  }
+
+  section.proposals-page .proposals-new-button:hover,
+  section.proposals-page .proposals-form-button:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   MY PROPOSALS - LIVE DATABASE RECORDS
+========================================= */
+
+/* List Heading */
+
+section.proposals-page .proposals-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 26px 0 18px;
+}
+
+section.proposals-page .proposals-list-heading h2 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+section.proposals-page .proposals-list-heading p {
+  margin: 0;
+  color: #cbbfd8;
+  font-size: 13px;
+}
+
+section.proposals-page .proposals-refresh-button {
+  padding: 10px 18px;
+  background: #30263e;
+  border: 1px solid #78548c;
+  border-radius: 9px;
+  color: #e5b0ef;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+section.proposals-page .proposals-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading and Error */
+
+section.proposals-page .proposals-feedback,
+section.proposals-page .proposals-error {
+  padding: 25px;
+  background: #282136;
+  border: 1px solid #514064;
+  border-radius: 13px;
+  color: #cbbfd8;
+}
+
+section.proposals-page .proposals-error {
+  border-color: #a34b69;
+}
+
+section.proposals-page .proposals-error strong {
+  color: #ffadbf;
+}
+
+section.proposals-page .proposals-error p {
+  color: #ffbdca;
+}
+
+section.proposals-page .proposals-error button {
+  margin-top: 10px;
+  padding: 10px 17px;
+  background: #50315f;
+  border: 1px solid #78548c;
+  border-radius: 9px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Proposal Count */
+
+section.proposals-page .proposals-count {
+  margin: 0 0 15px;
+  color: #d4bddf;
+  font-size: 13px;
+}
+
+/* Proposal Cards */
+
+section.proposals-page .proposals-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+section.proposals-page .proposal-record-card {
+  padding: 26px;
+  background: #282136;
+  border: 1px solid #514064;
+  border-radius: 16px;
+  min-width: 0;
+}
+
+section.proposals-page .proposal-record-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #514064;
+}
+
+section.proposals-page .proposal-record-category {
+  margin: 0 0 8px;
+  color: #f19aca;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+section.proposals-page .proposal-record-top h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Actual Status Badge */
+
+section.proposals-page .proposal-record-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+section.proposals-page .proposal-record-status.proposal-pending {
+  color: #ffd48b;
+  background: rgba(255, 180, 70, 0.12);
+  border: 1px solid rgba(255, 180, 70, 0.35);
+}
+
+section.proposals-page .proposal-record-status.proposal-approved {
+  color: #9debc5;
+  background: rgba(39, 190, 125, 0.12);
+  border: 1px solid rgba(39, 190, 125, 0.35);
+}
+
+section.proposals-page .proposal-record-status.proposal-rejected {
+  color: #ffafbb;
+  background: rgba(235, 75, 105, 0.12);
+  border: 1px solid rgba(235, 75, 105, 0.35);
+}
+
+section.proposals-page .proposal-record-status.proposal-unknown {
+  color: #d5c5e2;
+  background: #3b304b;
+  border: 1px solid #655476;
+}
+
+/* Proposal Details */
+
+section.proposals-page .proposal-record-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 25px;
+  padding: 23px 0;
+}
+
+section.proposals-page .proposal-record-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+section.proposals-page .proposal-record-details span {
+  color: #bbaecb;
+  font-size: 12px;
+}
+
+section.proposals-page .proposal-record-details strong {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Concept and Notes */
+
+section.proposals-page .proposal-record-concept {
+  margin-bottom: 15px;
+  padding: 18px;
+  background: #30263e;
+  border: 1px solid #604a73;
+  border-radius: 10px;
+}
+
+section.proposals-page .proposal-record-concept h4 {
+  margin: 0 0 10px;
+  color: #f19aca;
+  font-size: 13px;
+}
+
+section.proposals-page .proposal-record-concept p {
+  margin: 0;
+  color: #d1c6dd;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Card Footer */
+
+section.proposals-page .proposal-record-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #514064;
+}
+
+section.proposals-page .proposal-record-footer p {
+  margin: 0;
+  color: #aa9ab9;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+section.proposals-page .proposal-record-footer .proposal-awaiting {
+  color: #ffd48b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+section.proposals-page .proposal-view-event {
+  color: #f19aca;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  section.proposals-page .proposals-list-heading {
+    align-items: flex-start;
+  }
+
+  section.proposals-page .proposal-record-card {
+    padding: 19px;
+  }
+
+  section.proposals-page .proposal-record-details {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  section.proposals-page .proposal-record-top h3 {
+    font-size: 19px;
+  }
+}

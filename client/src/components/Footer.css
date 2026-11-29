@@ -1,0 +1,482 @@
+/* ============================================
+   VIBEPASS - PREMIUM FOOTER
+   Scoped Footer Styles
+============================================ */
+
+footer.site-footer {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+  background: #15101f !important;
+  border-top: 1px solid #352640;
+
+  color: #ffffff;
+  font-family: inherit;
+  text-align: left;
+}
+
+/* ============================================
+   FOOTER CONTAINER
+============================================ */
+
+footer.site-footer .vibe-footer-container {
+  width: 100%;
+  max-width: 1160px;
+  box-sizing: border-box;
+
+  margin: 0 auto;
+  padding: 54px 24px 0;
+}
+
+/* ============================================
+   FOUR COLUMN LAYOUT
+============================================ */
+
+footer.site-footer .vibe-footer-grid {
+  display: grid;
+
+  grid-template-columns:
+    1.35fr
+    0.85fr
+    1fr
+    1.35fr;
+
+  gap: 46px;
+  align-items: start;
+
+  padding-bottom: 46px;
+}
+
+/* ============================================
+   VIBEPASS BRAND
+============================================ */
+
+footer.site-footer .vibe-footer-brand {
+  min-width: 0;
+  text-align: left;
+}
+
+footer.site-footer .vibe-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 10px;
+
+  color: #f28ac7;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+
+  text-decoration: none;
+}
+
+footer.site-footer .vibe-footer-logo:hover {
+  color: #ffaddb;
+}
+
+footer.site-footer .vibe-footer-logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #ed4089,
+    #a039c9
+  );
+
+  color: #ffffff;
+  font-size: 23px;
+  line-height: 1;
+}
+
+footer.site-footer .vibe-footer-brand > p {
+  margin: 18px 0 18px;
+  padding: 0;
+
+  max-width: 285px;
+
+  color: #bfb2cd;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: left;
+}
+
+footer.site-footer .vibe-footer-location {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 8px;
+
+  color: #c9b7d8;
+  font-size: 13px;
+  text-align: left;
+}
+
+footer.site-footer .vibe-footer-location span {
+  color: #f28ac7;
+  font-size: 18px;
+}
+
+/* ============================================
+   FOOTER COLUMNS
+============================================ */
+
+footer.site-footer .vibe-footer-column {
+  min-width: 0;
+  text-align: left;
+}
+
+footer.site-footer .vibe-footer-column h3 {
+  margin: 8px 0 22px;
+  padding: 0;
+
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: left;
+}
+
+footer.site-footer .vibe-footer-column nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 15px;
+
+  margin: 0;
+  padding: 0;
+
+  text-align: left;
+}
+
+footer.site-footer .vibe-footer-column nav a {
+  display: inline-block;
+
+  color: #bfb2cd;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+footer.site-footer .vibe-footer-column nav a:hover {
+  color: #f28ac7;
+  transform: translateX(3px);
+}
+
+/* ============================================
+   CONTACT & SUPPORT
+============================================ */
+
+footer.site-footer .vibe-footer-about {
+  text-align: left;
+}
+
+footer.site-footer .vibe-footer-about > p {
+  margin: 0 0 16px;
+  padding: 0;
+
+  max-width: 280px;
+
+  color: #bfb2cd;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: left;
+}
+
+footer.site-footer .vibe-footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  color: #f28ac7;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-align: left;
+
+  transition: color 0.2s ease;
+}
+
+footer.site-footer .vibe-footer-contact-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+footer.site-footer .vibe-footer-info {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 9px;
+
+  margin-top: 19px;
+
+  color: #c9b7d8;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+footer.site-footer .vibe-footer-info span {
+  flex-shrink: 0;
+  color: #f28ac7;
+  font-size: 18px;
+}
+
+/* ============================================
+   COPYRIGHT SECTION
+============================================ */
+
+footer.site-footer .vibe-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 23px 0 28px;
+
+  border-top: 1px solid #382a45;
+}
+
+footer.site-footer .vibe-footer-bottom p {
+  margin: 0;
+  padding: 0;
+
+  color: #a99ab7;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* ============================================
+   TABLET
+============================================ */
+
+@media (max-width: 950px) {
+  footer.site-footer .vibe-footer-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 38px 30px;
+  }
+
+  footer.site-footer .vibe-footer-container {
+    padding-top: 44px;
+  }
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@media (max-width: 600px) {
+  footer.site-footer .vibe-footer-container {
+    padding: 40px 20px 0;
+  }
+
+  footer.site-footer .vibe-footer-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    column-gap: 20px;
+    row-gap: 34px;
+
+    padding-bottom: 35px;
+  }
+
+  footer.site-footer .vibe-footer-brand,
+  footer.site-footer .vibe-footer-about {
+    grid-column: 1 / -1;
+  }
+
+  footer.site-footer .vibe-footer-logo {
+    font-size: 23px;
+  }
+
+  footer.site-footer .vibe-footer-column h3 {
+    font-size: 14px;
+    margin-bottom: 17px;
+  }
+
+  footer.site-footer .vibe-footer-column nav {
+    gap: 13px;
+  }
+
+  footer.site-footer .vibe-footer-column nav a {
+    font-size: 13px;
+  }
+
+  footer.site-footer .vibe-footer-brand > p,
+  footer.site-footer .vibe-footer-about > p {
+    font-size: 13px;
+  }
+
+  footer.site-footer .vibe-footer-bottom {
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 21px 0 25px;
+  }
+
+  footer.site-footer .vibe-footer-bottom p {
+    font-size: 11px;
+    text-align: center;
+  }
+}
+
+/* ============================================
+   KEYBOARD ACCESSIBILITY
+============================================ */
+
+footer.site-footer a:focus-visible {
+  outline: 2px solid #f28ac7;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  footer.site-footer a {
+    transition: none !important;
+  }
+
+  footer.site-footer
+  .vibe-footer-column nav a:hover {
+    transform: none;
+  }
+}
+
+/* Footer Column Heading Size */
+
+footer.site-footer .vibe-footer-column h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 22px;
+  letter-spacing: 0.2px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  footer.site-footer .vibe-footer-column h3 {
+    font-size: 17px;
+  }
+}
+
+/* ============================================
+   VIBEPASS FOOTER - FINAL SMALL IMPROVEMENTS
+============================================ */
+
+/* 1. Modern VibePass brand typography */
+
+footer.site-footer .vibe-footer-logo {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  color: #f28ac7;
+}
+
+/* Gradient only for the brand text, not the icon */
+
+footer.site-footer .vibe-footer-logo {
+  background: linear-gradient(
+    110deg,
+    #ff6ba9 0%,
+    #ef87cf 55%,
+    #b278ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* 2. Bring bottom tagline slightly inward */
+
+footer.site-footer .vibe-footer-bottom p:last-child {
+  padding-right: 24px;
+  text-align: right;
+}
+
+/* 3. Keep mobile layout unchanged */
+
+@media (max-width: 600px) {
+  footer.site-footer .vibe-footer-logo {
+    font-size: 23px;
+  }
+
+  footer.site-footer .vibe-footer-bottom p:last-child {
+    padding-right: 0;
+    text-align: center;
+  }
+}
+
+/* Footer Copyright - Center Alignment */
+
+footer.site-footer .vibe-footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+footer.site-footer .vibe-footer-bottom p {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+/* Copyright - First Line */
+
+footer.site-footer .vibe-footer-bottom p:first-child {
+  color: #a99ab7;
+}
+
+/* Tagline - Second Line */
+
+footer.site-footer .vibe-footer-bottom p:last-child {
+  color: #f28ac7;
+  padding-right: 0;
+  text-align: center;
+}
+
+/* Copyright Text - Better Letter Spacing */
+
+footer.site-footer .vibe-footer-bottom p:first-child {
+  letter-spacing: 1.5px;
+}
