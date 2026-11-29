@@ -1069,23 +1069,51 @@ body:has(.hero-section) .featured-events {
   outline-offset: 3px;
 }
 
-/* iPhone Safari - Event Date overflow fix */
+
+/* Mobile Search Form Fix */
 
 @media (max-width: 600px) {
+
   .home-search-form {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home-search-field {
-    min-width: 0;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
-  .home-search-field input[type="date"] {
+  .home-search-form .home-search-field {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .home-search-form .home-search-field select,
+  .home-search-form .home-search-field input {
     display: block;
     width: 100%;
     max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
   }
+
+  .home-search-form input[type="date"] {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .home-search-form input[type="date"]::-webkit-date-and-time-value {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .home-search-form .home-search-button {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 }
+
