@@ -237,6 +237,14 @@ function HomePage() {
                   setEventDate(e.target.value)
                 }
                />
+               <div
+                className="home-date-mobile-display"
+                aria-hidden="true"
+               >
+                 {eventDate
+                  ? eventDate.split("-").reverse().join("/")
+                  : "Select date"}
+               </div>
               </div>
             </div>
 
