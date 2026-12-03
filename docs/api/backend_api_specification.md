@@ -71,3 +71,4 @@ Authorization: Bearer <supabase_access_token>
 ## 3. Database Migration & Handover
 The complete SQL script for atomic row-locking, caller verification, and idempotent RPCs is located at:
 👉 `docs/database/reserve_order_rpc.sql`
+
